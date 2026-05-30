@@ -1,0 +1,246 @@
+<Window x:Class="ITInventorySystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Sistema de Inventario TI"
+        Icon="pack://application:,,,/Assets/AppIcon/itam-app.ico"
+        Height="820"
+        Width="1280"
+        MinHeight="600"
+        MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        Language="es-CL">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <Border Background="{StaticResource AccentBrush}"
+                            Padding="22,18">
+                        <StackPanel>
+                            <TextBlock Text="Inventario TI"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+                            <TextBlock Text="Activos, licencias, costos y operacion"
+                                       FontSize="10"
+                                       Foreground="#D9EAFF"
+                                       Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Top"
+                           Text="NAVEGACION"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Margin="16,12,16,6"/>
+
+                <Button DockPanel.Dock="Top"
+                        Command="{Binding NavigateToCorporateDashboardCommand}"
+                        Margin="8,2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsCorporateDashboardActive}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="01" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#8FB6EA"/>
+                        <TextBlock Text="Vista corporativa" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button DockPanel.Dock="Top"
+                        Command="{Binding NavigateToDashboardCommand}"
+                        Margin="8,2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsDashboardActive}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="02" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#8FB6EA"/>
+                        <TextBlock Text="Panel empresa" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button DockPanel.Dock="Top"
+                        Command="{Binding NavigateToAssetsCommand}"
+                        Margin="8,2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAssetsActive}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="03" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#8FB6EA"/>
+                        <TextBlock Text="Activos" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button DockPanel.Dock="Top"
+                        Command="{Binding NavigateToCollaboratorsCommand}"
+                        Margin="8,2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsCollaboratorsActive}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="04" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#8FB6EA"/>
+                        <TextBlock Text="Colaboradores" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button DockPanel.Dock="Top"
+                        Command="{Binding NavigateToOperationsCommand}"
+                        Margin="8,2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOperationsActive}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="05" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#8FB6EA"/>
+                        <TextBlock Text="Centro operacional" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button DockPanel.Dock="Top"
+                        Command="{Binding NavigateToBudgetsCommand}"
+                        Margin="8,2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsBudgetsActive}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="06" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#8FB6EA"/>
+                        <TextBlock Text="Presupuestos y compras" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Border DockPanel.Dock="Bottom"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        Margin="10,0,10,16"
+                        Padding="12"
+                        CornerRadius="6">
+                    <StackPanel>
+                        <TextBlock Text="EMPRESA ACTIVA"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock Text="{Binding CurrentCompany.Name, FallbackValue='Sin empresa seleccionada'}"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding CurrentCompany.Code}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,2,0,8"/>
+                        <Button Content="Cargar archivo backup/sync"
+                                Command="{Binding ImportTabletSyncCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="8,5"
+                                FontSize="11"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"/>
+                        <TextBlock Text="Acepta archivos .db, .sqlite y .json exportados desde tablet o respaldo local."
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="10"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,8"/>
+                        <Button Content="Exportar backup"
+                                Command="{Binding ExportBackupCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="8,5"
+                                FontSize="11"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"/>
+                        <Button Content="Cambiar empresa"
+                                Command="{Binding ShowCompanySelectorCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="8,5"
+                                FontSize="11"
+                                HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Background="{StaticResource PrimaryBackgroundBrush}">
+            <Border Background="#AA1E1E2E"
+                    Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                    Panel.ZIndex="99">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Cargando..."
+                               FontSize="16"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ContentControl Content="{Binding CurrentView}"/>
+        </Grid>
+    </Grid>
+</Window>

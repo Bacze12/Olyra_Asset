@@ -1,0 +1,172 @@
+<UserControl x:Class="ITInventorySystem.Views.CompanySelectorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:ITInventorySystem.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="520" d:DesignWidth="560">
+
+    <UserControl.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+        <helpers:NullToVisibilityConverter x:Key="NullToVisibility"/>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Margin="30,30,30,0">
+            <TextBlock Text="Sistema de Inventario TI"
+                       FontSize="26" FontWeight="Bold"
+                       Foreground="{StaticResource AccentBrush}"/>
+            <TextBlock Text="Selecciona o crea una empresa para continuar"
+                       FontSize="13"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       Margin="0,6,0,20"/>
+        </StackPanel>
+
+        <!-- Company List -->
+        <Border Grid.Row="1"
+                Background="{StaticResource CardBackgroundBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Margin="30,0"
+                Padding="0">
+            <ListBox ItemsSource="{Binding Companies}"
+                     SelectedItem="{Binding SelectedCompany}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Bd"
+                                            Background="{TemplateBinding Background}"
+                                            Padding="16,12"
+                                            BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="0,0,0,1">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryBackgroundBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock Text="{Binding Code}"
+                                       FontSize="12"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Add Company Inline Form -->
+        <Border Grid.Row="2"
+                Background="{StaticResource CardBackgroundBrush}"
+                BorderBrush="{StaticResource AccentBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Margin="30,12,30,0"
+                Padding="16"
+                Visibility="{Binding IsAddingCompany, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="Nueva empresa"
+                           FontSize="13" FontWeight="SemiBold"
+                           Foreground="{StaticResource AccentBrush}"
+                           Margin="0,0,0,10"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Nombre empresa *" Style="{StaticResource FormLabelStyle}"/>
+                        <TextBox Text="{Binding NewCompanyName, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource DarkTextBoxStyle}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Código" Style="{StaticResource FormLabelStyle}"/>
+                        <TextBox Text="{Binding NewCompanyCode, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource DarkTextBoxStyle}"/>
+                    </StackPanel>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button Content="Cancelar"
+                            Command="{Binding CancelAddCompanyCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="12,6"/>
+                    <Button Content="Crear"
+                            Command="{Binding ConfirmAddCompanyCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="12,6"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Grid Grid.Row="3" Margin="30,12,30,30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding StatusMessage}"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       FontSize="12"
+                       VerticalAlignment="Center"/>
+
+            <Button Grid.Column="1"
+                    Content="+ Agregar empresa"
+                    Command="{Binding ShowAddCompanyFormCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Padding="12,8"
+                    Visibility="{Binding IsAddingCompany, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+
+            <Button Grid.Column="2"
+                    Content="Eliminar"
+                    Command="{Binding DeleteCompanyCommand}"
+                    Style="{StaticResource DangerButtonStyle}"
+                    Padding="12,8"
+                    Visibility="{Binding IsAddingCompany, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+
+            <Button Grid.Column="3"
+                    Content="Seleccionar empresa"
+                    Command="{Binding SelectCompanyCommand}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Padding="16,8"
+                    Visibility="{Binding IsAddingCompany, Converter={StaticResource BoolToVisibility}, ConverterParameter=invert}"/>
+        </Grid>
+    </Grid>
+</UserControl>

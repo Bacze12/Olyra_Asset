@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Primary">#0F766E</Color>
+    <Color x:Key="PrimaryDark">#115E59</Color>
+    <Color x:Key="Secondary">#1E293B</Color>
+    <Color x:Key="Tertiary">#0F172A</Color>
+
+    <Color x:Key="White">#F8FAFC</Color>
+    <Color x:Key="Black">#020617</Color>
+
+    <Color x:Key="AppBackground">#0B1220</Color>
+    <Color x:Key="SidebarBackground">#101826</Color>
+    <Color x:Key="TopbarBackground">#142033</Color>
+    <Color x:Key="CardBackground">#172234</Color>
+    <Color x:Key="CardMutedBackground">#101A29</Color>
+    <Color x:Key="InputBackground">#0E1725</Color>
+    <Color x:Key="InputBorder">#2A3950</Color>
+    <Color x:Key="CardBorder">#24344B</Color>
+    <Color x:Key="TextPrimary">#F8FAFC</Color>
+    <Color x:Key="TextSecondary">#C7D2E3</Color>
+    <Color x:Key="TextMuted">#8FA3BE</Color>
+    <Color x:Key="Danger">#F04438</Color>
+    <Color x:Key="Warning">#F79009</Color>
+    <Color x:Key="Success">#12B76A</Color>
+    <Color x:Key="AccentSoft">#5EEAD4</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackground}" />
+    <SolidColorBrush x:Key="CardMutedBackgroundBrush" Color="{StaticResource CardMutedBackground}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}" />
+</ResourceDictionary>

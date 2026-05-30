@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             x:Class="ITInventorySystem.Tablet.Views.CompanySelectorTabletView"
+             x:DataType="vm:CompanySelectorViewModel">
+    <VerticalStackLayout Spacing="16">
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Selecciona una empresa" FontSize="18" FontAttributes="Bold" />
+                <Label Text="Cada empresa mantiene sus activos, licencias y presupuestos aislados."
+                       TextColor="{StaticResource TextMuted}" />
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Entrar a empresa" Command="{Binding SelectCompanyCommand}" />
+                    <Button Text="Agregar empresa" Command="{Binding ShowAddCompanyFormCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Empresas registradas" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding Companies}"
+                                SelectedItem="{Binding SelectedCompany, Mode=TwoWay}"
+                                SelectionMode="Single"
+                                SelectionChanged="OnCompaniesSelectionChanged"
+                                HeightRequest="300">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Company">
+                            <Border Margin="0,0,0,8" Padding="14" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Code}" TextColor="{StaticResource TextSecondary}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding IsAddingCompany}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Nueva empresa" FontSize="18" FontAttributes="Bold" />
+                <Entry Text="{Binding NewCompanyName}" Placeholder="Nombre de la empresa" />
+                <Entry Text="{Binding NewCompanyCode}" Placeholder="Codigo corto, por ejemplo MINA01" />
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Guardar empresa" Command="{Binding ConfirmAddCompanyCommand}" />
+                    <Button Text="Cancelar" Command="{Binding CancelAddCompanyCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

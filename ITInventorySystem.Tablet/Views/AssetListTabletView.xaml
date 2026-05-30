@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             xmlns:helpers="clr-namespace:ITInventorySystem.Helpers"
+             xmlns:converters="clr-namespace:ITInventorySystem.Tablet.Converters"
+             x:Class="ITInventorySystem.Tablet.Views.AssetListTabletView"
+             x:DataType="vm:AssetListViewModel">
+    <ContentView.Resources>
+        <converters:EnumDisplayConverter x:Key="EnumDisplayConverter" />
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="16">
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Busqueda y control de activos" FontSize="18" FontAttributes="Bold" />
+                <Label Text="Usa la camara para QR/barcode o un lector USB para buscar activos en terreno."
+                       TextColor="{StaticResource TextMuted}" />
+
+                <Grid ColumnDefinitions="2.2*,Auto,Auto,Auto" ColumnSpacing="10">
+                    <Entry Text="{Binding SearchText}" Placeholder="Buscar por codigo, nombre, serie, sede o ubicacion" />
+                    <Picker Grid.Column="1"
+                            WidthRequest="180"
+                            Title="Familia"
+                            ItemsSource="{x:Static helpers:EnumHelper.AssetCategories}"
+                            SelectedItem="{Binding SelectedCategory}"
+                            ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}, ConverterParameter=asset-categories}" />
+                    <Picker Grid.Column="2"
+                            WidthRequest="180"
+                            Title="Estado"
+                            ItemsSource="{x:Static helpers:EnumHelper.AssetStatuses}"
+                            SelectedItem="{Binding SelectedStatus}"
+                            ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}, ConverterParameter=asset-statuses}" />
+                    <Button Grid.Column="3" Text="Limpiar" Command="{Binding ClearFiltersCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                </Grid>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Nuevo activo" Command="{Binding AddAssetCommand}" />
+                    <Button Text="Editar" Command="{Binding EditAssetCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    <Button Text="Eliminar" Command="{Binding DeleteAssetCommand}" BackgroundColor="{StaticResource Danger}" />
+                    <Button Text="Escanear QR con camara" Clicked="OnScanCodeClicked" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Text="Inventario masivo" Clicked="OnMassInventoryClicked" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Text="Exportar CSV" Command="{Binding ExportCsvCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    <Button Text="Exportar JSON" Command="{Binding ExportJsonCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    <Button Text="Exportar Excel" Command="{Binding ExportExcelCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    <Button Text="Imprimir etiqueta" Command="{Binding PrintLabelCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    <Button Text="Recargar" Command="{Binding RefreshCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding StatusMessage}" TextColor="{StaticResource TextSecondary}" />
+                <CollectionView ItemsSource="{Binding FilteredAssets}"
+                                SelectedItem="{Binding SelectedAsset, Mode=TwoWay}"
+                                SelectionMode="Single"
+                                HeightRequest="620">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Asset">
+                            <Border Margin="0,0,0,8" Padding="14" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <Grid ColumnDefinitions="1.2*,1.2*,Auto,Auto,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding InternalCode}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Name}" TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="{Binding Brand}" />
+                                        <Label Text="{Binding Model}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="{Binding Category, Converter={StaticResource EnumDisplayConverter}}" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Grid.Column="3" Text="{Binding Status, Converter={StaticResource EnumDisplayConverter}}" TextColor="{StaticResource TextSecondary}" />
+                                    <VerticalStackLayout Grid.Column="4" Spacing="2">
+                                        <Label Text="{Binding Site.Name}" TextColor="{StaticResource AccentSoft}" />
+                                        <Label Text="{Binding CostCenter}" TextColor="{StaticResource TextMuted}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ITInventorySystem/ITInventorySystem.csproj" />
+  <Project Path="ITInventorySystem.Tablet/ITInventorySystem.Tablet.csproj" />
+</Solution>

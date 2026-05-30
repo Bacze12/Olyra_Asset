@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             x:Class="ITInventorySystem.Tablet.Views.MassInventoryPage"
+             BackgroundColor="{StaticResource AppBackground}"
+             Title="Inventario masivo">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,18,18,24">
+        <VerticalStackLayout Spacing="6">
+            <Label Text="Inventario masivo en terreno"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+            <Label x:Name="SummaryLabel"
+                   Text="Escanea varios codigos seguidos para confirmar presencia en terreno."
+                   TextColor="{StaticResource TextMuted}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="1.1*,0.9*" ColumnSpacing="16" Margin="0,18,0,18">
+            <Grid>
+                <zxing:CameraBarcodeReaderView x:Name="BarcodeReader"
+                                               BarcodesDetected="OnBarcodesDetected" />
+                <Border BackgroundColor="#66000000"
+                        StrokeThickness="0"
+                        Padding="10"
+                        Margin="18"
+                        VerticalOptions="Start">
+                    <Label Text="Modo continuo: cada lectura se agrega al conteo"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource White}" />
+                </Border>
+            </Grid>
+
+            <Border Grid.Column="1"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource CardBorder}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Lecturas registradas" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView x:Name="ScanResultsView" HeightRequest="460">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Detail}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding Footer}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="10">
+            <Button Text="Escribir codigo"
+                    Clicked="OnEnterCodeClicked"
+                    BackgroundColor="{StaticResource TopbarBackground}" />
+            <Button Text="Linterna"
+                    Clicked="OnToggleTorchClicked"
+                    BackgroundColor="{StaticResource TopbarBackground}" />
+            <Button Text="Aplicar ultimo a busqueda"
+                    Clicked="OnApplyLatestClicked"
+                    BackgroundColor="{StaticResource CardBackground}" />
+            <Button Text="Cerrar"
+                    Clicked="OnCloseClicked"
+                    BackgroundColor="{StaticResource CardMutedBackground}" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

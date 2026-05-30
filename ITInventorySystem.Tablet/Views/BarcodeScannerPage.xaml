@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             x:Class="ITInventorySystem.Tablet.Views.BarcodeScannerPage"
+             BackgroundColor="{StaticResource AppBackground}"
+             Title="Escanear codigo">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,18,18,24">
+        <VerticalStackLayout Spacing="6">
+            <Label Text="Escanear QR o codigo de barras"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+            <Label Text="Apunta la camara al codigo del activo. Al leerlo, volvera al listado automaticamente."
+                   TextColor="{StaticResource TextMuted}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" Margin="0,18,0,18">
+            <zxing:CameraBarcodeReaderView x:Name="BarcodeReader"
+                                           BarcodesDetected="OnBarcodesDetected" />
+            <Border BackgroundColor="#66000000"
+                    StrokeThickness="0"
+                    Padding="10"
+                    Margin="18"
+                    VerticalOptions="Start">
+                <Label Text="Alinea el codigo dentro del recuadro"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{StaticResource White}" />
+            </Border>
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="10">
+            <Button Text="Escribir codigo"
+                    Clicked="OnEnterCodeClicked"
+                    BackgroundColor="{StaticResource TopbarBackground}" />
+            <Button Text="Linterna"
+                    Clicked="OnToggleTorchClicked"
+                    BackgroundColor="{StaticResource TopbarBackground}" />
+            <Button Text="Cerrar"
+                    Clicked="OnCloseClicked"
+                    BackgroundColor="{StaticResource CardMutedBackground}" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

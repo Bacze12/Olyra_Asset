@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             x:Name="Root"
+             x:Class="ITInventorySystem.Tablet.Views.CollaboratorsTabletView"
+             x:DataType="vm:CollaboratorsViewModel">
+    <VerticalStackLayout Spacing="16">
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Colaboradores" FontSize="20" FontAttributes="Bold" />
+                <Label Text="Registra personas, revisa asignaciones, licencias y abre documentos desde una sola ficha."
+                       TextColor="{StaticResource TextMuted}" />
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Nuevo colaborador" Command="{Binding NewCollaboratorCommand}" />
+                    <Button Text="Recargar" Command="{Binding RefreshCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    <Button Text="{Binding ToggleActiveLabel}" Command="{Binding ToggleCollaboratorActiveCommand}" BackgroundColor="{StaticResource CardMutedBackground}" IsEnabled="{Binding HasSelectedCollaborator}" />
+                    <Button Text="Eliminar colaborador" Command="{Binding DeleteCollaboratorCommand}" BackgroundColor="{StaticResource Danger}" IsEnabled="{Binding HasSelectedCollaborator}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid ColumnDefinitions="1.1*,1.2*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <ScrollView>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding FormTitle}" FontSize="18" FontAttributes="Bold" />
+                        <Entry Text="{Binding FirstName}" Placeholder="Nombres" />
+                        <Entry Text="{Binding LastName}" Placeholder="Apellidos" />
+                        <Entry Text="{Binding Email}" Placeholder="Correo corporativo" />
+                        <Entry Text="{Binding Phone}" Placeholder="Telefono" />
+                        <Entry Text="{Binding Position}" Placeholder="Cargo" />
+                        <Picker ItemsSource="{Binding Departments}"
+                                SelectedItem="{Binding SelectedDepartment}"
+                                ItemDisplayBinding="{Binding Name}"
+                                Title="Area" />
+                        <Border BackgroundColor="{StaticResource CardMutedBackground}" Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Crear nueva area" FontAttributes="Bold" />
+                                <Entry Text="{Binding NewDepartmentName}" Placeholder="Ejemplo: Prevencion de Riesgos" />
+                                <Button Text="Crear area" Command="{Binding CreateDepartmentCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox IsChecked="{Binding IsCollaboratorActive}" />
+                            <Label Text="Colaborador activo" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Button Text="{Binding SaveCollaboratorLabel}" Command="{Binding SaveCollaboratorCommand}" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="16">
+                <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding SelectedCollaborator.FullName, TargetNullValue=Selecciona un colaborador}" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="{Binding SelectedCollaboratorArea, StringFormat=Area: {0}}" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding SelectedCollaboratorStatus, StringFormat=Estado: {0}}" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding SelectedCollaboratorSummary}" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding SelectedCollaboratorMonthlyCost, StringFormat=Mensual aprox.: CLP {0:N0}}" TextColor="{StaticResource AccentSoft}" />
+                        <Label Text="{Binding SelectedCollaboratorAnnualCost, StringFormat=Anual aprox.: CLP {0:N0}}" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding AccessAccounts.Count, StringFormat=Cuentas y accesos: {0}}" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Colaboradores registrados" FontSize="18" FontAttributes="Bold" />
+                        <CollectionView ItemsSource="{Binding Collaborators}"
+                                        SelectedItem="{Binding SelectedCollaborator}"
+                                        SelectionMode="Single"
+                                        HeightRequest="300">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Employee">
+                                    <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                        <Grid ColumnDefinitions="1.5*,*,Auto" ColumnSpacing="10">
+                                            <VerticalStackLayout>
+                                                <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                                                <Label Text="{Binding Email}" TextColor="{StaticResource TextSecondary}" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1">
+                                                <Label Text="{Binding Department.Name}" />
+                                                <Label Text="{Binding Position}" TextColor="{StaticResource TextMuted}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2" Text="{Binding IsActive, StringFormat=Activo: {0}}" TextColor="{StaticResource AccentSoft}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Activos y licencias" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding AssignedAssets.Count, StringFormat=Activos asignados: {0}}" TextColor="{StaticResource TextSecondary}" />
+                    <CollectionView ItemsSource="{Binding AssignedAssets}" HeightRequest="240">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Asset">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding DisplayLabel}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Status}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding CostCenter}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="{Binding LicenseAssignments.Count, StringFormat=Licencias relacionadas: {0}}" TextColor="{StaticResource TextSecondary}" />
+                    <CollectionView ItemsSource="{Binding LicenseAssignments}" HeightRequest="240">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SoftwareLicenseAssignment">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding SoftwareLicense.ProductName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding AssignedToName}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding SoftwareLicense.RenewalDate, StringFormat=Renueva: {0:dd/MM/yyyy}}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="{Binding AccessAccounts.Count, StringFormat=Cuentas y accesos: {0}}" TextColor="{StaticResource TextSecondary}" />
+                    <CollectionView ItemsSource="{Binding AccessAccounts}" HeightRequest="240"
+                                    SelectedItem="{Binding SelectedAccessAccount}"
+                                    SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:AccessAccount">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding DisplayName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding AccountIdentifier}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding DisplayTarget}" TextColor="{StaticResource AccentSoft}" />
+                                        <Label Text="{Binding UsageMode}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Documentos y salida" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding CollaboratorDocuments}" HeightRequest="260">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:CollaboratorDocumentReference">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <Grid ColumnDefinitions="1.5*,Auto" ColumnSpacing="10">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Summary}" TextColor="{StaticResource TextSecondary}" />
+                                            <Label Text="{Binding ReferenceDate, StringFormat=Fecha: {0:dd/MM/yyyy}}" TextColor="{StaticResource TextMuted}" />
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="1"
+                                                Text="Abrir"
+                                                Command="{Binding Source={x:Reference Root}, Path=BindingContext.OpenDocumentCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="{StaticResource TopbarBackground}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <CollectionView ItemsSource="{Binding OffboardingHistory}" HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:EmployeeOffboarding">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding PlannedExitDate, StringFormat=Salida: {0:dd/MM/yyyy}}" FontAttributes="Bold" />
+                                        <Label Text="{Binding StatusLabel}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding AssignedAssetsSummary}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Border BackgroundColor="{StaticResource CardMutedBackground}" Padding="12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding AccessFormTitle}" FontSize="18" FontAttributes="Bold" />
+                            <Entry Text="{Binding AccessDisplayName}" Placeholder="Nombre visible de la cuenta" />
+                            <Entry Text="{Binding AccessIdentifier}" Placeholder="Correo o identificador" />
+                            <Picker ItemsSource="{Binding AccessAccountTypes}"
+                                    SelectedItem="{Binding SelectedAccessAccountType}"
+                                    Title="Tipo de cuenta" />
+                            <Picker ItemsSource="{Binding AccessUsageModes}"
+                                    SelectedItem="{Binding SelectedAccessUsageMode}"
+                                    Title="Modo de uso" />
+                            <Picker ItemsSource="{Binding AccountAssetOptions}"
+                                    SelectedItem="{Binding SelectedAccessAsset}"
+                                    ItemDisplayBinding="{Binding DisplayLabel}"
+                                    Title="Activo relacionado" />
+                            <Picker ItemsSource="{Binding AccountLicenseOptions}"
+                                    SelectedItem="{Binding SelectedAccessLicense}"
+                                    ItemDisplayBinding="{Binding ProductName}"
+                                    Title="Licencia asociada" />
+                            <Editor Text="{Binding AccessNotes}" Placeholder="Notas de uso, turno o contexto" AutoSize="TextChanges" />
+                            <HorizontalStackLayout Spacing="12">
+                                <CheckBox IsChecked="{Binding LinkAccountToSelectedCollaborator}" />
+                                <Label Text="Ligar al colaborador seleccionado" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="12">
+                                <CheckBox IsChecked="{Binding IsAccessEnabled}" />
+                                <Label Text="Cuenta habilitada" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="10">
+                                <Button Text="Nueva cuenta" Command="{Binding NewAccessAccountCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                                <Button Text="{Binding SaveAccessLabel}" Command="{Binding SaveAccessAccountCommand}" />
+                                <Button Text="Eliminar" Command="{Binding DeleteAccessAccountCommand}" BackgroundColor="{StaticResource Danger}" IsEnabled="{Binding HasSelectedAccessAccount}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

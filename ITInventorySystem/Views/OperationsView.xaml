@@ -1,0 +1,1074 @@
+<UserControl x:Class="ITInventorySystem.Views.OperationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:ITInventorySystem.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="860"
+             d:DesignWidth="1260">
+
+    <UserControl.Resources>
+        <helpers:EnumToStringConverter x:Key="EnumConverter"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{StaticResource PrimaryBackgroundBrush}">
+        <StackPanel Margin="20">
+            <TextBlock Text="Centro operacional"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource PrimaryTextBrush}"/>
+            <TextBlock Text="Administra familias de activos, licencias, asignaciones y documentos con una vista mas clara de operacion."
+                       Margin="0,6,0,18"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       TextWrapping="Wrap"/>
+
+            <Border Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    Padding="16"
+                    CornerRadius="8"
+                    Margin="0,0,0,18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="01  Numeracion"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Familias, siglas y correlativos."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="02  Licencias"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Compra, uso, renovacion y asignacion."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="03  Operacion"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Documentos, mantenciones y prestamos."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="04  Renovaciones"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Garantias, dominios, SSL y SLA."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="05  Cierre"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="TCO, reemplazo y salida de personal."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <WrapPanel Margin="0,0,0,18">
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Familias activas" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding ConfiguredCategoriesCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Licencias" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding TotalLicenses}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Vencen pronto" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding ExpiringLicensesCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource OrangeWarningBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Asignaciones abiertas" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding OpenAssignments}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource GreenSuccessBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Documentos recientes" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding TotalDocuments}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Licencias asignadas" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding TotalLicenseAssignments}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Alertas de bitacora" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding CriticalAuditItems}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource RedDangerBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Mantenciones abiertas" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding MaintenanceOpenCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource OrangeWarningBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Prestamos activos" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding ActiveLoansCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Renovaciones proximas" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding RenewalsDueSoonCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource RedDangerBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Salidas laborales abiertas" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding OffboardingOpenCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,10,10" CornerRadius="8" MinWidth="180">
+                    <StackPanel>
+                        <TextBlock Text="Revisar reemplazo" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding ReplacementReviewCount}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource OrangeWarningBrush}"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    Padding="16"
+                    CornerRadius="8"
+                    Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Submenu operacional"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="{Binding ActiveSectionSummary}"
+                               Margin="0,6,0,12"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               TextWrapping="Wrap"/>
+                    <WrapPanel>
+                        <Button Content="Resumen" Command="{Binding ChangeSectionCommand}" CommandParameter="resumen" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,10,10"/>
+                        <Button Content="Codigos" Command="{Binding ChangeSectionCommand}" CommandParameter="codigos" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,10,10"/>
+                        <Button Content="Licencias" Command="{Binding ChangeSectionCommand}" CommandParameter="licencias" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,10,10"/>
+                        <Button Content="Operacion" Command="{Binding ChangeSectionCommand}" CommandParameter="operacion" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,10,10"/>
+                        <Button Content="Renovaciones" Command="{Binding ChangeSectionCommand}" CommandParameter="renovaciones" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,10,10"/>
+                        <Button Content="Gobierno y cierre" Command="{Binding ChangeSectionCommand}" CommandParameter="gobierno" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,0,10"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    Padding="18"
+                    CornerRadius="8"
+                    Margin="0,0,0,18"
+                    Visibility="{Binding ShowOverviewSection, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="Trabaja por bloque"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Usa el submenu para entrar solo al bloque que necesitas. Asi evitas mezclar codificacion, licencias, mantenciones, renovaciones y cierre en una sola pantalla."
+                               Margin="0,6,0,12"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               TextWrapping="Wrap"/>
+                    <WrapPanel>
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="220">
+                            <StackPanel>
+                                <TextBlock Text="Codigos" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Text="Siglas, correlativos y autoenumeracion." Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="220">
+                            <StackPanel>
+                                <TextBlock Text="Licencias" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Text="Compra, uso, reemplazo, liberacion y asignacion." Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="220">
+                            <StackPanel>
+                                <TextBlock Text="Operacion" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Text="Documentos, mantenciones, prestamos y bajas." Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="220">
+                            <StackPanel>
+                                <TextBlock Text="Renovaciones" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Text="Garantias, SLA, dominios y certificados." Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,10" MinWidth="220">
+                            <StackPanel>
+                                <TextBlock Text="Gobierno" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Text="TCO, depreciacion, reemplazo y offboarding." Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.05*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="1.35*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowCodingSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Reglas de codificacion"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Cada familia base usa una sigla y un correlativo para construir codigos como `LTP-00025`."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,0,0,12"
+                                   TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Familia base" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Source={x:Static helpers:EnumHelper.AssetCategoriesNonNull}}"
+                                          SelectedItem="{Binding SelectedCategory}"
+                                          Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Sigla del codigo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding CategoryPrefix, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                <TextBlock Text="Proximo correlativo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding NextSequence, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="3"
+                                    Content="Guardar regla"
+                                    Command="{Binding SaveCategoryRuleCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="12,6"
+                                    Margin="0,22,0,0"/>
+                        </Grid>
+
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Ejemplo de codigo automatico"
+                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding CodeRulePreview}"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Margin="0,4,0,6"/>
+                                <TextBlock Text="Aqui configuras las familias base del sistema y como se autoenumeran. La creacion de familias 100% personalizadas queda como siguiente paso de modelo."
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           FontSize="11"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <DataGrid ItemsSource="{Binding CategoryRules}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  MinHeight="300"
+                                  Style="{StaticResource DarkDataGridStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Familia" Binding="{Binding Category, Converter={StaticResource EnumConverter}}" Width="*"/>
+                                <DataGridTextColumn Header="Sigla" Binding="{Binding Prefix}" Width="100"/>
+                                <DataGridTextColumn Header="Correlativo" Binding="{Binding NextSequence}" Width="110"/>
+                                <DataGridCheckBoxColumn Header="Activa" Binding="{Binding IsActive}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="0" Grid.ColumnSpan="3" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowLicensingSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Licencias de software"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Aqui registras licencias o servicios que ya existen hoy. Si vas a pedir nuevas, ampliar cantidad o migrar de plan, eso parte en Presupuestos y compras."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,0,0,12"
+                                   TextWrapping="Wrap"/>
+
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Flujo recomendado"
+                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="1. Registrar licencia existente. 2. Asignar a persona o equipo. 3. Controlar costo mensual/anual. 4. Renovar o ampliar via Presupuestos cuando corresponda."
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           FontSize="11"
+                                           Margin="0,4,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <TextBlock Text="Producto / servicio" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding LicenseProductName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Proveedor" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Vendors}"
+                                          SelectedItem="{Binding SelectedVendor}"
+                                          DisplayMemberPath="Name"
+                                          Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Licencias totales" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding SeatsPurchased, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="En uso actualmente" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding SeatsAssigned, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Ciclo de pago" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Source={x:Static helpers:EnumHelper.BillingCycles}}"
+                                          SelectedItem="{Binding BillingCycle}"
+                                          Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="Renovacion" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding RenewalDate}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="8">
+                                <TextBlock Text="Costo por ciclo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding CostPerCycle, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding LicenseUsagePreview, StringFormat=Resumen: {0}}" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,18,0"/>
+                                <TextBlock Text="{Binding LicenseAvailableSeatsPreview, StringFormat=Disponibles: {0}}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Centro de costo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding CostCenters}"
+                                          SelectedItem="{Binding SelectedLicenseCostCenter}"
+                                          Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Notas" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding LicenseNotes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="42" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="4"
+                                    Content="{Binding SaveLicenseLabel}"
+                                    Command="{Binding AddSoftwareLicenseCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="12,6"
+                                    Margin="0,22,0,0"/>
+                        </Grid>
+
+                        <Button Content="Cancelar edicion licencia"
+                                Command="{Binding CancelLicenseEditCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="10,5"
+                                Margin="0,0,0,12"
+                                HorizontalAlignment="Right"
+                                Visibility="{Binding IsEditingLicense, Converter={StaticResource BoolToVisibility}}"/>
+
+                        <DataGrid ItemsSource="{Binding SoftwareLicenses}"
+                                  SelectedItem="{Binding SelectedSoftwareLicense}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  MinHeight="300"
+                                  Style="{StaticResource DarkDataGridStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Producto" Binding="{Binding ProductName}" Width="*"/>
+                                <DataGridTextColumn Header="Proveedor" Binding="{Binding Vendor}" Width="140"/>
+                                <DataGridTextColumn Header="Uso" Binding="{Binding UsageSummary}" Width="120"/>
+                                <DataGridTextColumn Header="Ciclo" Binding="{Binding BillingCycle, Converter={StaticResource EnumConverter}}" Width="95"/>
+                                <DataGridTextColumn Header="Mensual aprox." Binding="{Binding MonthlyEquivalentCost, StringFormat=N0}" Width="100"/>
+                                <DataGridTextColumn Header="Renovacion" Binding="{Binding RenewalDate, StringFormat=yyyy-MM-dd}" Width="110"/>
+                                <DataGridTextColumn Header="Costo ciclo" Binding="{Binding CostPerCycle, StringFormat=N0}" Width="100"/>
+                                <DataGridTextColumn Header="Costo anual" Binding="{Binding AnnualCost, StringFormat=N0}" Width="100"/>
+                                <DataGridTextColumn Header="Centro costo" Binding="{Binding CostCenter}" Width="115"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                            <Button Content="Editar licencia"
+                                    Command="{Binding EditSoftwareLicenseCommand}"
+                                    CommandParameter="{Binding SelectedSoftwareLicense}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="12,6"/>
+                        </StackPanel>
+
+                        <Separator Margin="0,16,0,16"/>
+
+                        <TextBlock Text="{Binding AssignmentPanelTitle}"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Asigna asientos nominalmente a una persona, un equipo o una referencia operativa para que el gasto quede trazado."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,0,0,12"
+                                   TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.4*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="90"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Licencia" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding SoftwareLicenses}"
+                                          SelectedItem="{Binding SelectedAssignmentLicense}"
+                                          Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Persona" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Employees}"
+                                          SelectedItem="{Binding SelectedAssignmentEmployee}"
+                                          DisplayMemberPath="FullName"
+                                          Style="{StaticResource DarkComboBoxStyle}"/>
+                                <TextBlock Text="Si esta persona ya tiene un equipo asignado o una cuenta ligada a un PC compartido, se sugerira automaticamente."
+                                           Foreground="{StaticResource MutedTextBrush}"
+                                           FontSize="11"
+                                           Margin="2,6,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Equipo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Assets}"
+                                          SelectedItem="{Binding SelectedAssignmentAsset}"
+                                          DisplayMemberPath="DisplayLabel"
+                                          Style="{StaticResource DarkComboBoxStyle}"/>
+                                <TextBlock Text="Aqui puedes confirmar o cambiar el equipo sugerido antes de guardar la asignacion."
+                                           Foreground="{StaticResource MutedTextBrush}"
+                                           FontSize="11"
+                                           Margin="2,6,0,0"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="Cant." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding AssignmentQuantity, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="1.4*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Referencia manual" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding ManualAssignmentTarget, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Notas de asignacion" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding AssignmentNotes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="42" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="4"
+                                    Content="{Binding AssignmentActionLabel}"
+                                    Command="{Binding AssignSoftwareLicenseCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="12,6"
+                                    Margin="0,22,0,0"/>
+                        </Grid>
+
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,6">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock Text="{Binding LicenseAssignmentTargetPreview, StringFormat=Destino: {0}}" Foreground="{StaticResource SecondaryTextBrush}" DockPanel.Dock="Left"/>
+                                    <TextBlock Text="{Binding SelectedLicenseAvailableSeats, StringFormat=Disponibles: {0}}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" DockPanel.Dock="Right"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,6,0,0">
+                                    <TextBlock Text="{Binding ReassignmentSource.TargetSummary, StringFormat=Origen: {0}}" Foreground="{StaticResource SecondaryTextBrush}" DockPanel.Dock="Left"/>
+                                    <Button Content="Cancelar reasignacion"
+                                            Command="{Binding CancelReassignmentCommand}"
+                                            IsEnabled="{Binding IsReassigning}"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="10,4"
+                                            DockPanel.Dock="Right"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Row="0" Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowLicensingSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Asignaciones de licencias" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding SoftwareLicenseAssignments}"
+                                  SelectedItem="{Binding SelectedLicenseAssignment}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  Style="{StaticResource DarkDataGridStyle}"
+                                  MinHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Licencia" Binding="{Binding SoftwareLicense.ProductName}" Width="*"/>
+                                <DataGridTextColumn Header="Destino" Binding="{Binding TargetSummary}" Width="180"/>
+                                <DataGridTextColumn Header="Cant." Binding="{Binding Quantity}" Width="70"/>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding AssignedAt, StringFormat=yyyy-MM-dd}" Width="110"/>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding StatusLabel}" Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Preparar reasignacion"
+                                    Command="{Binding PrepareReassignmentCommand}"
+                                    CommandParameter="{Binding SelectedLicenseAssignment}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="12,6"
+                                    Margin="0,0,10,0"/>
+                            <Button Content="Liberar asiento"
+                                    Command="{Binding ReleaseLicenseAssignmentCommand}"
+                                    CommandParameter="{Binding SelectedLicenseAssignment}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="12,6"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowOperationsSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Bitacora reciente" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding RecentAuditEntries}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding DisplayTime}" Width="120"/>
+                                <DataGridTextColumn Header="Accion" Binding="{Binding Action}" Width="100"/>
+                                <DataGridTextColumn Header="Resumen" Binding="{Binding Summary}" Width="*"/>
+                                <DataGridTextColumn Header="Nivel" Binding="{Binding Severity}" Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowOperationsSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Asignaciones recientes" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding RecentAssignments}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Activo" Binding="{Binding Asset.InternalCode}" Width="120"/>
+                                <DataGridTextColumn Header="Asignado a" Binding="{Binding AssignedToName}" Width="*"/>
+                                <DataGridTextColumn Header="Area" Binding="{Binding Department.Name}" Width="140"/>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding AssignedAt, StringFormat=yyyy-MM-dd}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowOperationsSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Documentos recientes" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding RecentDocuments}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Activo" Binding="{Binding Asset.InternalCode}" Width="120"/>
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind, Converter={StaticResource EnumConverter}}" Width="150"/>
+                                <DataGridTextColumn Header="Archivo" Binding="{Binding FileName}" Width="*"/>
+                                <DataGridTextColumn Header="Cargado" Binding="{Binding UploadedAt, StringFormat=yyyy-MM-dd}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="4" Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowOperationsSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Mantenciones" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Registra ingreso, diagnostico, costo y proxima mantencion del activo." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.4*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Activo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedMaintenanceAsset}" DisplayMemberPath="DisplayLabel" Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Tipo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Source={x:Static helpers:EnumHelper.MaintenanceTypes}}" SelectedItem="{Binding MaintenanceType}" Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Estado" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Source={x:Static helpers:EnumHelper.MaintenanceStatuses}}" SelectedItem="{Binding MaintenanceStatus}" Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Descripcion" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding MaintenanceDescription, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="52" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Diagnostico" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding MaintenanceDiagnosis, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="52" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="120"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Responsable / tecnico" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding MaintenancePerformedBy, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Proveedor / taller" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding MaintenanceVendorName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Costo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding MaintenanceCost, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Ingreso" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding MaintenanceReceivedAt}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Ejecutada" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding MaintenancePerformedAt}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Salida" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding MaintenanceReturnedAt}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="Proxima mant." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding MaintenanceNextDate}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <Button Grid.Column="8" Content="Guardar mantencion" Command="{Binding AddMaintenanceRecordCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Margin="0,22,0,0"/>
+                        </Grid>
+
+                        <DataGrid ItemsSource="{Binding RecentMaintenanceRecords}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="220">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Activo" Binding="{Binding Asset.InternalCode}" Width="120"/>
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding MaintenanceType, Converter={StaticResource EnumConverter}}" Width="95"/>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding Status, Converter={StaticResource EnumConverter}}" Width="95"/>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding PerformedAt, StringFormat=yyyy-MM-dd}" Width="105"/>
+                                <DataGridTextColumn Header="Costo" Binding="{Binding Cost, StringFormat=N0}" Width="90"/>
+                                <DataGridTextColumn Header="Detalle" Binding="{Binding Description}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="4" Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowOperationsSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Prestamos y baja" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Controla prestamos temporales, devoluciones y bajas definitivas con trazabilidad." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Activo a prestar" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedLoanAsset}" DisplayMemberPath="DisplayLabel" Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Responsable" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Employees}" SelectedItem="{Binding SelectedLoanEmployee}" DisplayMemberPath="FullName" Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Devolver antes de" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding LoanDueDate}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <Button Grid.Column="6" Content="Registrar prestamo" Command="{Binding RegisterTemporaryLoanCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Margin="0,22,0,0"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Nombre manual" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding LoanResponsibleName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Notas del prestamo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding LoanNotes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="42" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid ItemsSource="{Binding RecentAssignments}" SelectedItem="{Binding SelectedLoanAssignment}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="160">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Activo" Binding="{Binding Asset.InternalCode}" Width="120"/>
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind, Converter={StaticResource EnumConverter}}" Width="120"/>
+                                <DataGridTextColumn Header="Asignado a" Binding="{Binding AssignedToName}" Width="*"/>
+                                <DataGridTextColumn Header="Dev. esperada" Binding="{Binding ExpectedReturnAt, StringFormat=yyyy-MM-dd}" Width="110"/>
+                                <DataGridTextColumn Header="Devuelto" Binding="{Binding ReturnedAt, StringFormat=yyyy-MM-dd}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,16">
+                            <Button Content="Registrar devolucion" Command="{Binding ReturnLoanCommand}" CommandParameter="{Binding SelectedLoanAssignment}" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" Margin="0,0,10,0"/>
+                        </StackPanel>
+
+                        <Separator Margin="0,0,0,12"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Activo a dar de baja" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedRetireAsset}" DisplayMemberPath="DisplayLabel" Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Motivo de baja / descarte" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RetireReason, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="42" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <Button Grid.Column="4" Content="Dar de baja" Command="{Binding RetireAssetCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Margin="0,22,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowRenewalsSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Garantias, contratos y renovaciones" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Controla SLA, dominios, certificados, contratos de soporte y coberturas que vencen pronto." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="120"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Nombre" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RenewalName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Tipo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Source={x:Static helpers:EnumHelper.RenewalKinds}}" SelectedItem="{Binding RenewalKind}" Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Activo relacionado" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedRenewalAsset}" DisplayMemberPath="DisplayLabel" Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="Alerta dias" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RenewalAlertDays, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Proveedor" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RenewalVendorName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Referencia" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RenewalReferenceCode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Inicio" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding RenewalStartDate}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="Vence" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding RenewalEndDate}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                            <Button Grid.Column="8" Content="Guardar renovacion" Command="{Binding AddContractRenewalCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Margin="0,22,0,0"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Costo anual" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RenewalAnnualCost, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Notas" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RenewalNotes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="42" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid ItemsSource="{Binding ContractRenewals}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="180">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind, Converter={StaticResource EnumConverter}}" Width="150"/>
+                                <DataGridTextColumn Header="Activo" Binding="{Binding Asset.InternalCode}" Width="140"/>
+                                <DataGridTextColumn Header="Proveedor" Binding="{Binding VendorName}" Width="150"/>
+                                <DataGridTextColumn Header="Vence" Binding="{Binding EndDate, StringFormat=yyyy-MM-dd}" Width="110"/>
+                                <DataGridTextColumn Header="Alerta" Binding="{Binding AlertDays}" Width="70"/>
+                                <DataGridTextColumn Header="Costo anual" Binding="{Binding AnnualCost, StringFormat=N0}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="8" Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowGovernanceSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="TCO y depreciacion" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Evalua costo total, gasto anual, depreciacion y criterio de reemplazo por activo." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                        <DataGrid ItemsSource="{Binding AssetFinancialInsights}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="250">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Activo" Binding="{Binding InternalCode}" Width="130"/>
+                                <DataGridTextColumn Header="Nombre" Binding="{Binding AssetName}" Width="*"/>
+                                <DataGridTextColumn Header="Edad (meses)" Binding="{Binding AgeInMonths}" Width="90"/>
+                                <DataGridTextColumn Header="Compra" Binding="{Binding AcquisitionCost, StringFormat=N0}" Width="95"/>
+                                <DataGridTextColumn Header="Mant. acum." Binding="{Binding MaintenanceAccumulated, StringFormat=N0}" Width="95"/>
+                                <DataGridTextColumn Header="Costo anual" Binding="{Binding AnnualOperationalCost, StringFormat=N0}" Width="95"/>
+                                <DataGridTextColumn Header="TCO" Binding="{Binding TotalCostOfOwnership, StringFormat=N0}" Width="95"/>
+                                <DataGridTextColumn Header="Valor estimado" Binding="{Binding DepreciatedValueEstimate, StringFormat=N0}" Width="110"/>
+                                <DataGridCheckBoxColumn Header="Revisar" Binding="{Binding NeedsReplacementReview}" Width="70"/>
+                                <DataGridTextColumn Header="Recomendacion" Binding="{Binding Recommendation}" Width="220"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="8" Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Padding="18" CornerRadius="8"
+                        Visibility="{Binding ShowGovernanceSection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Desvinculacion / salida laboral" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Usa este checklist cuando una persona deja la empresa para recuperar equipos, cerrar cuentas y liberar licencias sin perder trazabilidad." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="140"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Colaborador" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Employees}" SelectedItem="{Binding SelectedOffboardingEmployee}" DisplayMemberPath="FullName" Style="{StaticResource DarkComboBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Fecha salida" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding OffboardingExitDate}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <WrapPanel Margin="0,0,0,10">
+                            <CheckBox Content="Laptop devuelta" IsChecked="{Binding OffboardingReturnedLaptop}" Margin="0,0,16,8"/>
+                            <CheckBox Content="Telefono devuelto" IsChecked="{Binding OffboardingReturnedPhone}" Margin="0,0,16,8"/>
+                            <CheckBox Content="Otros activos recuperados" IsChecked="{Binding OffboardingRecoveredOtherAssets}" Margin="0,0,16,8"/>
+                            <CheckBox Content="Cuentas cerradas" IsChecked="{Binding OffboardingClosedAccounts}" Margin="0,0,16,8"/>
+                            <CheckBox Content="Licencias liberadas" IsChecked="{Binding OffboardingReleasedLicenses}" Margin="0,0,16,8"/>
+                        </WrapPanel>
+
+                        <TextBlock Text="Notas de salida" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding OffboardingNotes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="56" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <Button Content="Registrar salida laboral" Command="{Binding RegisterEmployeeOffboardingCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+
+                        <DataGrid ItemsSource="{Binding EmployeeOffboardings}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DarkDataGridStyle}" MinHeight="180">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Colaborador" Binding="{Binding Employee.FullName}" Width="*"/>
+                                <DataGridTextColumn Header="Salida" Binding="{Binding PlannedExitDate, StringFormat=yyyy-MM-dd}" Width="100"/>
+                                <DataGridTextColumn Header="Activos" Binding="{Binding AssignedAssetsSummary}" Width="180"/>
+                                <DataGridTextColumn Header="Licencias" Binding="{Binding ReleasedLicensesSummary}" Width="160"/>
+                                <DataGridTextColumn Header="Avance" Binding="{Binding CompletionPercent, StringFormat={}{0}%}" Width="70"/>
+                                <DataGridTextColumn Header="Estado" Binding="{Binding StatusLabel}" Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

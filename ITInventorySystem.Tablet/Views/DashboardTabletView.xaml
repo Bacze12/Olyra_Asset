@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             xmlns:converters="clr-namespace:ITInventorySystem.Tablet.Converters"
+             x:Class="ITInventorySystem.Tablet.Views.DashboardTabletView"
+             x:DataType="vm:DashboardViewModel">
+    <ContentView.Resources>
+        <converters:EnumDisplayConverter x:Key="EnumDisplayConverter" />
+        <converters:PercentageToProgressConverter x:Key="PercentageToProgressConverter" />
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="16">
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Tablero ejecutivo TI" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="Listo para mostrar control, riesgos y estado del area al jefe."
+                           TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="8">
+                    <Button Text="Exportar informe"
+                            Command="{Binding ExportExecutiveReportCommand}"
+                            VerticalOptions="Start" />
+                    <Button Text="Exportar brechas"
+                            Command="{Binding ExportOperationalGapsReportCommand}"
+                            VerticalOptions="Start" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <HorizontalStackLayout Spacing="12">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="210">
+                <VerticalStackLayout><Label Text="Estado ejecutivo" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding ExecutiveStatus}" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Success}" /><Label Text="{Binding ExecutiveReadinessScore, StringFormat='Preparacion {0:N1}%'}" TextColor="{StaticResource TextMuted}" /></VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="160">
+                <VerticalStackLayout><Label Text="Alertas criticas" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding CriticalAlertsCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Danger}" /></VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="170">
+                <VerticalStackLayout><Label Text="Areas controladas" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding ControlledAreasCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Success}" /></VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="210">
+                <VerticalStackLayout><Label Text="Colaboradores con brechas" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding CollaboratorsWithGaps}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" /></VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="180">
+                <VerticalStackLayout><Label Text="Total activos" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding TotalAssets}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" /></VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="180">
+                <VerticalStackLayout><Label Text="Disponibles" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding AvailableAssets}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" /></VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="190">
+                <VerticalStackLayout><Label Text="Pulso mensual" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding MonthlyMomentumStatus}" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" /><Label Text="{Binding FollowUpsDueThisWeek, StringFormat='Semana: {0}'}" TextColor="{StaticResource TextMuted}" /></VerticalStackLayout>
+            </Border>
+        </HorizontalStackLayout>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Activos por sede" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding AssetsBySite}" HeightRequest="220">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BarMetricItem">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Label}" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding ValueText}" TextColor="{StaticResource TextSecondary}" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Percentage, Converter={StaticResource PercentageToProgressConverter}}" ProgressColor="{Binding Color}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Brechas por area" FontSize="18" FontAttributes="Bold" />
+                <Label Text="{Binding OperationalGapHardDataSummary}" TextColor="{StaticResource TextMuted}" />
+                <CollectionView ItemsSource="{Binding AreaGapSummary}" HeightRequest="220">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:AreaGapSummaryItem">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <Label Text="{Binding AreaName}" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding IncompleteProfiles, StringFormat='Brechas: {0}'}" TextColor="{StaticResource Warning}" />
+                                    </Grid>
+                                    <Label Text="{Binding Summary}" TextColor="{StaticResource TextSecondary}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Detalle por colaborador" FontSize="18" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Border BackgroundColor="{StaticResource CardMutedBackground}" Padding="10">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Sin activos" TextColor="{StaticResource TextSecondary}" FontSize="12" />
+                            <Label Text="{Binding CollaboratorsMissingAssets}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="{StaticResource CardMutedBackground}" Padding="10">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Sin licencias" TextColor="{StaticResource TextSecondary}" FontSize="12" />
+                            <Label Text="{Binding CollaboratorsMissingLicenses}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" BackgroundColor="{StaticResource CardMutedBackground}" Padding="10">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Sin respaldo" TextColor="{StaticResource TextSecondary}" FontSize="12" />
+                            <Label Text="{Binding CollaboratorsMissingDocuments}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <CollectionView ItemsSource="{Binding CollaboratorGaps}" HeightRequest="260">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:CollaboratorGapItem">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <Label Text="{Binding CollaboratorName}" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding MissingCount, StringFormat='Brechas: {0}'}" TextColor="{StaticResource Warning}" />
+                                    </Grid>
+                                    <Label Text="{Binding AreaName, StringFormat='Area: {0}'}" TextColor="{StaticResource AccentSoft}" />
+                                    <Label Text="{Binding MissingSummary}" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding SuggestedAction}" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Resumen ejecutivo" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding ExecutiveSummary}" HeightRequest="180">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ExecutiveSummaryItem">
+                            <Border Padding="12" WidthRequest="240" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Label}" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding Value}" FontSize="20" FontAttributes="Bold" TextColor="{Binding Color}" />
+                                    <Label Text="{Binding Detail}" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Alertas operativas" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding AlertFeed}" HeightRequest="240">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AlertFeedItem">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Detail}" TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Bandeja de seguimiento" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding FollowUpAlerts}" HeightRequest="240">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:FollowUpAlertItem">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                            <Label Grid.Column="1" Text="{Binding DueLabel}" TextColor="{Binding Color}" />
+                                        </Grid>
+                                        <Label Text="{Binding Detail}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding Action}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Salud por area" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding AreaHealth}" HeightRequest="260">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:AreaHealthItem">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                        <Label Text="{Binding AreaName}" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding ControlCoveragePercentage, StringFormat='{0:N1}%'}" TextColor="{StaticResource AccentSoft}" />
+                                        <Label Grid.Column="2" Text="{Binding HealthStatus}" TextColor="{Binding HealthColor}" />
+                                    </Grid>
+                                    <Label Text="{Binding Summary}" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding PriorityAction}" TextColor="{StaticResource TextMuted}" />
+                                    <Label Text="{Binding NextReviewLabel, StringFormat='Proxima revision: {0}'}" TextColor="{StaticResource AccentSoft}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Comparativo mensual" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding MonthlyPerformance}" HeightRequest="260">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:MonthlyPerformanceItem">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Label}" FontAttributes="Bold" />
+                                            <Label Grid.Column="1" Text="{Binding Summary}" TextColor="{StaticResource AccentSoft}" />
+                                        </Grid>
+                                        <Label Text="{Binding TotalActions, StringFormat='Total de gestiones: {0}'}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding AssetsRegistered, StringFormat='Activos: {0}'}" TextColor="{StaticResource TextMuted}" />
+                                        <Label Text="{Binding DocumentsUploaded, StringFormat='Documentos: {0}'}" TextColor="{StaticResource TextMuted}" />
+                                        <Label Text="{Binding LicenseMovements, StringFormat='Movimientos licencias: {0}'}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Calendario operativo" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding UpcomingMilestones}" HeightRequest="260">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:OperationalMilestoneItem">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                            <Label Grid.Column="1" Text="{Binding DueDateLabel}" TextColor="{Binding Color}" />
+                                        </Grid>
+                                        <Label Text="{Binding Category}" TextColor="{StaticResource AccentSoft}" />
+                                        <Label Text="{Binding Detail}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding Owner, StringFormat='Responsable: {0}'}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Activos recientes" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding RecentAssets}" HeightRequest="300">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Asset">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <Grid ColumnDefinitions="1.2*,*,*,*">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding InternalCode}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Name}" TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding Category, Converter={StaticResource EnumDisplayConverter}}" />
+                                        <Label Grid.Column="2" Text="{Binding Status, Converter={StaticResource EnumDisplayConverter}}" />
+                                        <Label Grid.Column="3" Text="{Binding CostCenter}" TextColor="{StaticResource TextSecondary}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Control y presupuesto" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding BudgetOperatingMode}" TextColor="{StaticResource AccentSoft}" FontAttributes="Bold" />
+                    <Label Text="{Binding AssetsWithoutResponsible, StringFormat='Sin responsable: {0}'}" />
+                    <Label Text="{Binding AssetsWithoutCostCenter, StringFormat='Sin centro de costo: {0}'}" />
+                    <Label Text="{Binding AssetsWithoutDepartment, StringFormat='Sin area: {0}'}" />
+                    <Label Text="{Binding AssetsWithoutPurchaseCost, StringFormat='Sin costo compra: {0}'}" />
+                    <Label Text="{Binding AssetsWithoutDocuments, StringFormat='Sin documentos: {0}'}" />
+                    <Label Text="{Binding LicensesWithoutTraceability, StringFormat='Licencias sin trazabilidad: {0}'}" />
+                    <Label Text="{Binding LowAvailabilityLicenses, StringFormat='Licencias con poca holgura: {0}'}" />
+                    <BoxView HeightRequest="1" Margin="0,10" />
+                    <Label Text="{Binding RequestedBudgetTotal, StringFormat='Solicitado: CLP {0:N0}'}" />
+                    <Label Text="{Binding ApprovedBudgetTotal, StringFormat='Aprobado: CLP {0:N0}'}" />
+                    <Label Text="{Binding BudgetCapacityLabel, StringFormat='Bolsa anual: {0}'}" />
+                    <Label Text="{Binding AvailableBudgetBalanceLabel, StringFormat='Saldo disponible: {0}'}" />
+                    <Label Text="{Binding OpenBudgetRequests, StringFormat='Solicitudes abiertas: {0}'}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

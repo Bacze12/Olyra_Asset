@@ -1,0 +1,45 @@
+<Application x:Class="ITInventorySystem.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:views="clr-namespace:ITInventorySystem.Views">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Assets/Styles/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate DataType="{x:Type vm:CorporateDashboardViewModel}">
+                <views:CorporateDashboardView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <views:DashboardView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:AssetListViewModel}">
+                <views:AssetListView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:CollaboratorsViewModel}">
+                <views:CollaboratorsView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:AssetDetailViewModel}">
+                <views:AssetDetailView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:CompanySelectorViewModel}">
+                <views:CompanySelectorView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:OperationsViewModel}">
+                <views:OperationsView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:BudgetsViewModel}">
+                <views:BudgetsView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

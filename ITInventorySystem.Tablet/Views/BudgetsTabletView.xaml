@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             xmlns:helpers="clr-namespace:ITInventorySystem.Helpers"
+             xmlns:converters="clr-namespace:ITInventorySystem.Tablet.Converters"
+             x:Class="ITInventorySystem.Tablet.Views.BudgetsTabletView"
+             x:DataType="vm:BudgetsViewModel">
+    <ContentView.Resources>
+        <converters:EnumDisplayConverter x:Key="EnumDisplayConverter" />
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="16">
+        <HorizontalStackLayout Spacing="12">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="220">
+                <VerticalStackLayout>
+                    <Label Text="Solicitudes abiertas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding PendingBudgetCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="260">
+                <VerticalStackLayout>
+                    <Label Text="Solicitado" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding TotalRequestedAmount, StringFormat='CLP {0:N0}'}" FontSize="24" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="260">
+                <VerticalStackLayout>
+                    <Label Text="Aprobado" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding TotalApprovedAmount, StringFormat='CLP {0:N0}'}" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Success}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="260">
+                <VerticalStackLayout>
+                    <Label Text="Lectura financiera" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding AvailableBudgetBalance, StringFormat='CLP {0:N0}'}" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" />
+                    <Label Text="{Binding BudgetGovernanceSummary}" TextColor="{StaticResource TextMuted}" FontSize="11" />
+                </VerticalStackLayout>
+            </Border>
+        </HorizontalStackLayout>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Escenario de optimizacion de licencias" FontSize="18" FontAttributes="Bold" />
+                <Label Text="Permite justificar qué licencias retirar y por cuáles reemplazarlas para pedir aprobación con números claros."
+                       TextColor="{StaticResource TextMuted}" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Entry Text="{Binding OptimizationCurrentLicenseName}" Placeholder="Licencia actual" />
+                    <Entry Grid.Column="1" Text="{Binding OptimizationCurrentSeatsToRetire}" Placeholder="Cantidad actual" Keyboard="Numeric" />
+                    <Entry Grid.Column="2" Text="{Binding OptimizationCurrentMonthlyCostPerSeat}" Placeholder="Costo mensual actual" Keyboard="Numeric" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Entry Text="{Binding OptimizationReplacementLicenseName}" Placeholder="Licencia objetivo" />
+                    <Entry Grid.Column="1" Text="{Binding OptimizationReplacementSeatsToAdd}" Placeholder="Cantidad objetivo" Keyboard="Numeric" />
+                    <Entry Grid.Column="2" Text="{Binding OptimizationReplacementMonthlyCostPerSeat}" Placeholder="Costo mensual objetivo" Keyboard="Numeric" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Label Text="{Binding OptimizationCurrentAnnualCost, StringFormat='Actual anual: CLP {0:N0}'}" TextColor="{StaticResource TextSecondary}" />
+                    <Label Grid.Column="1" Text="{Binding OptimizationReplacementAnnualCost, StringFormat='Objetivo anual: CLP {0:N0}'}" TextColor="{StaticResource TextSecondary}" />
+                    <Label Grid.Column="2" Text="{Binding OptimizationAnnualDelta, StringFormat='Impacto: CLP {0:N0}'}" TextColor="{StaticResource AccentSoft}" />
+                </Grid>
+                <Label Text="{Binding OptimizationDecisionSummary}" TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{Binding BudgetFormTitle}" FontSize="18" FontAttributes="Bold" />
+                <Label Text="Ejemplo: `Implementacion internet faena - Starlink`. Separa instalacion, equipamiento y mensualidad en items distintos."
+                       TextColor="{StaticResource TextMuted}" />
+                <Grid ColumnDefinitions="2*,*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Titulo de solicitud o cotizacion" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding BudgetTitle}" Placeholder="Ejemplo: Implementacion internet faena - Starlink" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Solicitado por" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding RequestedBy}" Placeholder="Area o responsable" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="6">
+                        <Label Text="Necesario para" TextColor="{StaticResource TextSecondary}" />
+                        <DatePicker Date="{Binding NeededByValue}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*,*,*,Auto" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Proveedor" TextColor="{StaticResource TextSecondary}" />
+                        <Picker ItemsSource="{Binding Vendors}" SelectedItem="{Binding SelectedVendor}" ItemDisplayBinding="{Binding Name}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Proveedor referencia" TextColor="{StaticResource TextSecondary}" />
+                        <Picker ItemsSource="{Binding Vendors}" SelectedItem="{Binding SelectedReferenceVendor}" ItemDisplayBinding="{Binding Name}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="6">
+                        <Label Text="Centro de costo" TextColor="{StaticResource TextSecondary}" />
+                        <Picker ItemsSource="{Binding CostCenters}" SelectedItem="{Binding SelectedCostCenter}" ItemDisplayBinding="{Binding DisplayLabel}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="3" Spacing="6">
+                        <Label Text="Estado" TextColor="{StaticResource TextSecondary}" />
+                        <Picker ItemsSource="{x:Static helpers:EnumHelper.BudgetStatuses}" SelectedItem="{Binding BudgetStatus}" ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="4" Spacing="6">
+                        <Label Text="Moneda" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding CurrencyCode}" WidthRequest="90" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Justificacion" TextColor="{StaticResource TextSecondary}" />
+                        <Editor Text="{Binding BudgetDescription}" Placeholder="Motivo, alcance y necesidad operativa. Ejemplo: conectividad para faena y continuidad operacional." />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Nota interna TI / compras" TextColor="{StaticResource TextSecondary}" />
+                        <Editor Text="{Binding BudgetNotes}" Placeholder="Contexto interno o validaciones. No se exporta en HTML/PDF." />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid ColumnDefinitions="*,1.05*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Items del presupuesto" FontSize="18" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,2*,Auto,Auto,Auto" ColumnSpacing="10">
+                        <Picker ItemsSource="{x:Static helpers:EnumHelper.BudgetItemTypes}" SelectedItem="{Binding ItemType}" ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                        <Entry Grid.Column="1" Text="{Binding ItemDescription}" Placeholder="Descripcion del item" />
+                        <Entry Grid.Column="2" Text="{Binding ItemQuantity}" Placeholder="Cant." WidthRequest="90" Keyboard="Numeric" />
+                        <Entry Grid.Column="3" Text="{Binding ItemUnitPrice}" Placeholder="Unit." WidthRequest="110" Keyboard="Numeric" />
+                        <Button Grid.Column="4" Text="Agregar" Command="{Binding AddDraftItemCommand}" />
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding DraftItems}" SelectedItem="{Binding SelectedDraftItem}" HeightRequest="250">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:BudgetRequestItem">
+                                <Border Margin="0,0,0,8" Padding="10" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Description}" FontAttributes="Bold" />
+                                            <Label Text="{Binding ItemType, Converter={StaticResource EnumDisplayConverter}}" TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding Quantity, StringFormat='x{0:N0}'}" TextColor="{StaticResource TextSecondary}" Margin="10,0" />
+                                        <Label Grid.Column="2" Text="{Binding LineTotal, StringFormat='CLP {0:N0}'}" TextColor="{StaticResource AccentSoft}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Quitar seleccionado" Command="{Binding RemoveDraftItemCommand}" BackgroundColor="{StaticResource Danger}" />
+                        <Button Text="{Binding SaveBudgetActionLabel}" Command="{Binding SaveBudgetRequestCommand}" />
+                        <Button Text="Cancelar edicion" Command="{Binding CancelBudgetEditCommand}" BackgroundColor="{StaticResource CardMutedBackground}" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding DraftTotal, StringFormat='Total estimado: CLP {0:N0}'}" FontSize="18" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="16">
+                <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Catalogos de compra" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="Proveedores y centros de costo disponibles para licencias, compras, implementaciones y servicios."
+                               TextColor="{StaticResource TextMuted}" />
+
+                        <Label Text="Nuevo proveedor" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding NewVendorName}" Placeholder="Nombre del proveedor" />
+                        <Button Text="Guardar proveedor" Command="{Binding SaveVendorCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+
+                        <BoxView HeightRequest="1" Margin="0,6" />
+
+                        <Label Text="Codigo centro de costo" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding NewCostCenterCode}" Placeholder="Ejemplo: TI-OPEX o TI-CAPEX" />
+                        <Label Text="Nombre centro de costo" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding NewCostCenterName}" Placeholder="Ejemplo: Operacion TI - servicios o Inversion TI - implementaciones" />
+                        <Label Text="Presupuesto anual" TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding NewCostCenterBudget}" Placeholder="Monto anual asignado" Keyboard="Numeric" />
+                        <Button Text="Guardar centro de costo" Command="{Binding SaveCostCenterCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Solicitudes registradas" FontSize="18" FontAttributes="Bold" />
+                        <CollectionView ItemsSource="{Binding BudgetRequests}" SelectedItem="{Binding SelectedBudget}" HeightRequest="320">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:BudgetRequest">
+                                    <Border Margin="0,0,0,8" Padding="10" BackgroundColor="{StaticResource CardMutedBackground}">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            <VerticalStackLayout Spacing="6">
+                                                <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                                <Label Text="{Binding CostCenterAccount.DisplayLabel}" TextColor="{StaticResource TextSecondary}" />
+                                                <Label Text="{Binding RequestedAt, StringFormat='Fecha: {0:dd/MM/yyyy}'}" TextColor="{StaticResource TextMuted}" />
+                                                <Label Text="{Binding EstimatedTotal, StringFormat='CLP {0:N0}'}" TextColor="{StaticResource AccentSoft}" />
+                                            </VerticalStackLayout>
+                                            <Button Grid.Column="1"
+                                                    Text="Seleccionar"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BudgetsViewModel}}, Path=SelectBudgetCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="{StaticResource TopbarBackground}"
+                                                    VerticalOptions="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        <Border BackgroundColor="{StaticResource CardMutedBackground}" Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding SelectedBudget.Title, TargetNullValue='Selecciona un presupuesto'}" FontAttributes="Bold" />
+                                <Label Text="{Binding SelectedBudgetSummary}" TextColor="{StaticResource TextMuted}" />
+                                <Label Text="{Binding SelectedBudget.RequestedBy, StringFormat='Solicitado por: {0}'}" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding SelectedBudget.RequestedAt, StringFormat='Fecha solicitud: {0:dd/MM/yyyy}'}" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding SelectedBudget.NeededBy, StringFormat='Necesario para: {0:dd/MM/yyyy}'}" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding SelectedBudget.Vendor.Name, StringFormat='Proveedor principal: {0}', TargetNullValue='Proveedor principal: Sin definir'}" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding SelectedBudget.SecondaryVendor.Name, StringFormat='Proveedor referencia: {0}', TargetNullValue='Proveedor referencia: No definido'}" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding SelectedBudget.CostCenterAccount.DisplayLabel, StringFormat='Centro de costo: {0}', TargetNullValue='Centro de costo: Sin definir'}" TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding SelectedBudget.Description, TargetNullValue='Sin detalle adicional'}" TextColor="{StaticResource TextSecondary}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Previsualizar" Command="{Binding PreviewSelectedBudgetCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                            <Button Text="Editar" Command="{Binding EditSelectedBudgetCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                            <Button Text="Eliminar" Command="{Binding DeleteSelectedBudgetCommand}" BackgroundColor="{StaticResource Danger}" />
+                            <Button Text="Compartir HTML" Command="{Binding PrintSelectedBudgetCommand}" BackgroundColor="{StaticResource TopbarBackground}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

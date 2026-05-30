@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             x:Class="ITInventorySystem.Tablet.Views.CorporateDashboardTabletView"
+             x:DataType="vm:CorporateDashboardViewModel">
+    <VerticalStackLayout Spacing="16">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout>
+                <Label Text="Vista corporativa" FontSize="24" FontAttributes="Bold" />
+                <Label Text="{Binding ExecutiveStatus, StringFormat='Estado ejecutivo: {0}'}" TextColor="{StaticResource TextSecondary}" />
+                <Label Text="{Binding ExecutiveReadinessScore, StringFormat='Preparacion {0:N1}%'}" TextColor="{StaticResource AccentSoft}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Exportar informe" Command="{Binding ExportExecutiveReportCommand}" />
+        </Grid>
+
+        <HorizontalStackLayout Spacing="12">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="180"><VerticalStackLayout><Label Text="Empresas" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding TotalCompanies}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" /></VerticalStackLayout></Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="210"><VerticalStackLayout><Label Text="Activos globales" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding TotalAssets}" FontSize="28" FontAttributes="Bold" /></VerticalStackLayout></Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="220"><VerticalStackLayout><Label Text="Cobertura global" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding ControlCoveragePercentage, StringFormat='{0:N1}%'}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Success}" /></VerticalStackLayout></Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="260"><VerticalStackLayout><Label Text="Costo licencias anual" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding TotalAnnualLicenseCost, StringFormat='CLP {0:N0}'}" FontSize="22" FontAttributes="Bold" /></VerticalStackLayout></Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" WidthRequest="220"><VerticalStackLayout><Label Text="Alertas criticas" TextColor="{StaticResource TextSecondary}" /><Label Text="{Binding CriticalAlertsCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" /></VerticalStackLayout></Border>
+        </HorizontalStackLayout>
+
+        <Grid ColumnDefinitions="1.1*,*" ColumnSpacing="16">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Alertas transversales" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding AlertFeed}" HeightRequest="280">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AlertFeedItem">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Detail}" TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Centros de costo mas exigidos" FontSize="18" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding CostCenterPressure}" HeightRequest="280">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:CorporateCostCenterSummary">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Label Text="{Binding CompanyCode}" TextColor="{StaticResource AccentSoft}" FontAttributes="Bold" />
+                                        <VerticalStackLayout Grid.Column="1" Margin="10,0">
+                                            <Label Text="{Binding Code}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Name}" TextColor="{StaticResource TextSecondary}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2">
+                                            <Label Text="{Binding ApprovedSpend, StringFormat='CLP {0:N0}'}" />
+                                            <Label Text="{Binding UsagePercentage, StringFormat='{0:N1}%'}" TextColor="{StaticResource Warning}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Resumen por empresa" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding CompanySummaries}" HeightRequest="340">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:CorporateCompanyHealthSnapshot">
+                            <Border Margin="0,0,0,8" Padding="14" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <Grid ColumnDefinitions="1.4*,Auto,Auto,Auto,Auto">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding CompanyName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding CompanyCode}" TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding TotalAssets, StringFormat='Activos {0}'}" Margin="10,0" />
+                                    <Label Grid.Column="2" Text="{Binding ControlCoveragePercentage, StringFormat='Cob. {0:N1}%'}" Margin="10,0" />
+                                    <Label Grid.Column="3" Text="{Binding ApprovedSpend, StringFormat='CLP {0:N0}'}" Margin="10,0" />
+                                    <Label Grid.Column="4" Text="{Binding BudgetUsagePercentage, StringFormat='Uso {0:N1}%'}" TextColor="{StaticResource Warning}" Margin="10,0" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Bitacora corporativa" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding RecentAuditEntries}" HeightRequest="240">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:AuditLogEntry">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Summary}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Company.Code}" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding DisplayTime}" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

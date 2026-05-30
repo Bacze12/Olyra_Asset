@@ -1,0 +1,526 @@
+<UserControl x:Class="ITInventorySystem.Views.CollaboratorsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="760"
+             d:DesignWidth="1200">
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="20,20,20,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Colaboradores"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Administra personas, activos, licencias asignadas y documentos asociados desde una sola ficha."
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="+ Nuevo colaborador"
+                            Command="{Binding NewCollaboratorCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="14,8"
+                            Margin="0,0,8,0"/>
+                    <Button Content="Recargar"
+                            Command="{Binding RefreshCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="12,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,16,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="330"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.RowSpan="2"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    Padding="16"
+                    Margin="0,0,16,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="{Binding FormTitle}"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Usa esta ficha para registrar personal propio, externo o temporal y luego asignarle activos y licencias."
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,6,0,0"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Nombres" Foreground="{StaticResource SecondaryTextBrush}"/>
+                            <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource DarkTextBoxStyle}"
+                                     Margin="0,6,0,12"/>
+
+                            <TextBlock Text="Apellidos" Foreground="{StaticResource SecondaryTextBrush}"/>
+                            <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource DarkTextBoxStyle}"
+                                     Margin="0,6,0,12"/>
+
+                            <TextBlock Text="Correo corporativo" Foreground="{StaticResource SecondaryTextBrush}"/>
+                            <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource DarkTextBoxStyle}"
+                                     Margin="0,6,0,12"/>
+
+                            <TextBlock Text="Telefono" Foreground="{StaticResource SecondaryTextBrush}"/>
+                            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource DarkTextBoxStyle}"
+                                     Margin="0,6,0,12"/>
+
+                            <TextBlock Text="Cargo" Foreground="{StaticResource SecondaryTextBrush}"/>
+                            <TextBox Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource DarkTextBoxStyle}"
+                                     Margin="0,6,0,12"/>
+
+                            <TextBlock Text="Area" Foreground="{StaticResource SecondaryTextBrush}"/>
+                            <ComboBox ItemsSource="{Binding Departments}"
+                                      SelectedItem="{Binding SelectedDepartment}"
+                                      DisplayMemberPath="Name"
+                                      Style="{StaticResource DarkComboBoxStyle}"
+                                      Margin="0,6,0,12"/>
+
+                            <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                                    BorderBrush="{StaticResource CardBorderBrush}"
+                                    BorderThickness="1"
+                                    Padding="12"
+                                    CornerRadius="6"
+                                    Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="Crear nueva area"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource PrimaryTextBrush}"/>
+                                    <TextBlock Text="Si el area aun no existe, puedes crearla aqui y dejarla seleccionada para este colaborador."
+                                               TextWrapping="Wrap"
+                                               Foreground="{StaticResource SecondaryTextBrush}"
+                                               Margin="0,4,0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding NewDepartmentName, UpdateSourceTrigger=PropertyChanged}"
+                                                 Style="{StaticResource DarkTextBoxStyle}"
+                                                 Margin="0,0,10,0"/>
+                                        <Button Grid.Column="1"
+                                                Content="Crear area"
+                                                Command="{Binding CreateDepartmentCommand}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Padding="12,6"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <CheckBox IsChecked="{Binding IsCollaboratorActive}"
+                                      Content="Colaborador activo"
+                                      Foreground="{StaticResource PrimaryTextBrush}"
+                                      Margin="0,0,0,14"/>
+
+                            <Button Content="{Binding SaveCollaboratorLabel}"
+                                    Command="{Binding SaveCollaboratorCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="12,8"/>
+                            <Button Content="{Binding ToggleActiveLabel}"
+                                    Command="{Binding ToggleCollaboratorActiveCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="12,8"
+                                    Margin="0,8,0,0"
+                                    IsEnabled="{Binding HasSelectedCollaborator}"/>
+                            <Button Content="{Binding DeleteCollaboratorLabel}"
+                                    Command="{Binding DeleteCollaboratorCommand}"
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Padding="12,8"
+                                    Margin="0,8,0,0"
+                                    IsEnabled="{Binding HasSelectedCollaborator}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.2*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        Padding="16"
+                        Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="Resumen del colaborador"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="{Binding SelectedCollaborator.FullName, TargetNullValue=Selecciona un colaborador}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,10,0,2"/>
+                        <TextBlock Text="{Binding SelectedCollaboratorArea, StringFormat=Area: {0}}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding SelectedCollaboratorStatus, StringFormat=Estado: {0}}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding SelectedCollaborator.Email, StringFormat=Correo: {0}, TargetNullValue=Correo: Sin correo}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding SelectedCollaboratorSummary}"
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        Padding="16"
+                        Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="Costo licencias"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="{Binding SelectedCollaboratorMonthlyCost, StringFormat=Mensual aprox.: CLP {0:N0}}"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="{Binding SelectedCollaboratorAnnualCost, StringFormat=Anual aprox.: CLP {0:N0}}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Documentos"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="{Binding CollaboratorDocuments.Count, StringFormat=Adjuntos detectados: {0}}"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="Incluye archivos del activo asignado y actas registradas en historial de entrega."
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        Padding="16"
+                        Margin="16,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Cuentas y accesos"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="{Binding AccessAccounts.Count, StringFormat=Relacionadas: {0}}"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,10,0,4"/>
+                        <TextBlock Text="Soporta cuentas personales, de equipo, buzones compartidos y accesos por contraturno."
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Column="1" Grid.Row="1"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="Detalle operativo"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               Margin="0,0,0,12"/>
+
+                    <TabControl Grid.Row="1">
+                        <TabItem Header="Colaboradores">
+                            <DataGrid ItemsSource="{Binding Collaborators}"
+                                      SelectedItem="{Binding SelectedCollaborator}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      Style="{StaticResource DarkDataGridStyle}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Nombre" Binding="{Binding FullName}" Width="*"/>
+                                    <DataGridTextColumn Header="Area" Binding="{Binding Department.Name}" Width="170"/>
+                                    <DataGridTextColumn Header="Cargo" Binding="{Binding Position}" Width="170"/>
+                                    <DataGridTextColumn Header="Correo" Binding="{Binding Email}" Width="200"/>
+                                    <DataGridCheckBoxColumn Header="Activo" Binding="{Binding IsActive}" Width="90"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                        <TabItem Header="Activos">
+                            <DataGrid ItemsSource="{Binding AssignedAssets}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      Style="{StaticResource DarkDataGridStyle}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Codigo" Binding="{Binding InternalCode}" Width="130"/>
+                                    <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="200"/>
+                                    <DataGridTextColumn Header="Familia" Binding="{Binding Category}" Width="130"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding Status}" Width="130"/>
+                                    <DataGridTextColumn Header="Ubicacion" Binding="{Binding Location}" Width="150"/>
+                                    <DataGridTextColumn Header="Centro costo" Binding="{Binding CostCenter}" Width="140"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                        <TabItem Header="Licencias">
+                            <DataGrid ItemsSource="{Binding LicenseAssignments}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      Style="{StaticResource DarkDataGridStyle}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Producto" Binding="{Binding SoftwareLicense.ProductName}" Width="220"/>
+                                    <DataGridTextColumn Header="Destino" Binding="{Binding AssignedToName}" Width="180"/>
+                                    <DataGridTextColumn Header="Equipo" Binding="{Binding Asset.DisplayLabel}" Width="180"/>
+                                    <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}" Width="90"/>
+                                    <DataGridCheckBoxColumn Header="Activa" Binding="{Binding IsActive}" Width="80"/>
+                                    <DataGridTextColumn Header="Renovacion" Binding="{Binding SoftwareLicense.RenewalDate, StringFormat=dd/MM/yyyy}" Width="120"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                        <TabItem Header="Cuentas y accesos">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0"
+                                        Background="{StaticResource SecondaryBackgroundBrush}"
+                                        BorderBrush="{StaticResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        Padding="12"
+                                        Margin="0,0,0,12"
+                                        CornerRadius="6">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding AccessFormTitle}"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        <TextBlock Text="Registra cuentas personales, del equipo o buzones compartidos y ligalos al colaborador, al activo y a la licencia si aplica."
+                                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,10"/>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBox Grid.Row="0" Grid.Column="0"
+                                                     Text="{Binding AccessDisplayName, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource DarkTextBoxStyle}"
+                                                     Margin="0,0,10,10"/>
+                                            <TextBox Grid.Row="0" Grid.Column="1"
+                                                     Text="{Binding AccessIdentifier, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource DarkTextBoxStyle}"
+                                                     Margin="0,0,10,10"/>
+                                            <ComboBox Grid.Row="0" Grid.Column="2"
+                                                      ItemsSource="{Binding AccessAccountTypes}"
+                                                      SelectedItem="{Binding SelectedAccessAccountType}"
+                                                      Style="{StaticResource DarkComboBoxStyle}"
+                                                      Margin="0,0,0,10"/>
+
+                                            <ComboBox Grid.Row="1" Grid.Column="0"
+                                                      ItemsSource="{Binding AccessUsageModes}"
+                                                      SelectedItem="{Binding SelectedAccessUsageMode}"
+                                                      Style="{StaticResource DarkComboBoxStyle}"
+                                                      Margin="0,0,10,10"/>
+                                            <ComboBox Grid.Row="1" Grid.Column="1"
+                                                      ItemsSource="{Binding AccountAssetOptions}"
+                                                      SelectedItem="{Binding SelectedAccessAsset}"
+                                                      DisplayMemberPath="DisplayLabel"
+                                                      Style="{StaticResource DarkComboBoxStyle}"
+                                                      Margin="0,0,10,10"/>
+                                            <ComboBox Grid.Row="1" Grid.Column="2"
+                                                      ItemsSource="{Binding AccountLicenseOptions}"
+                                                      SelectedItem="{Binding SelectedAccessLicense}"
+                                                      DisplayMemberPath="ProductName"
+                                                      Style="{StaticResource DarkComboBoxStyle}"
+                                                      Margin="0,0,0,10"/>
+
+                                            <TextBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                                                     Text="{Binding AccessNotes, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource DarkTextBoxStyle}"
+                                                     Margin="0,0,0,10"/>
+
+                                            <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+                                                <CheckBox IsChecked="{Binding LinkAccountToSelectedCollaborator}"
+                                                          Content="Ligar al colaborador seleccionado"
+                                                          Foreground="{StaticResource PrimaryTextBrush}"
+                                                          Margin="0,0,16,0"/>
+                                                <CheckBox IsChecked="{Binding IsAccessEnabled}"
+                                                          Content="Cuenta habilitada"
+                                                          Foreground="{StaticResource PrimaryTextBrush}"/>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Row="3" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <Button Content="Nueva cuenta"
+                                                        Command="{Binding NewAccessAccountCommand}"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Padding="12,6"
+                                                        Margin="0,0,8,0"/>
+                                                <Button Content="{Binding SaveAccessLabel}"
+                                                        Command="{Binding SaveAccessAccountCommand}"
+                                                        Style="{StaticResource PrimaryButtonStyle}"
+                                                        Padding="12,6"
+                                                        Margin="0,0,8,0"/>
+                                                <Button Content="Eliminar"
+                                                        Command="{Binding DeleteAccessAccountCommand}"
+                                                        Style="{StaticResource DangerButtonStyle}"
+                                                        Padding="12,6"
+                                                        IsEnabled="{Binding HasSelectedAccessAccount}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <DataGrid Grid.Row="1"
+                                          ItemsSource="{Binding AccessAccounts}"
+                                          SelectedItem="{Binding SelectedAccessAccount}"
+                                          AutoGenerateColumns="False"
+                                          IsReadOnly="True"
+                                          Style="{StaticResource DarkDataGridStyle}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Cuenta" Binding="{Binding DisplayName}" Width="180"/>
+                                        <DataGridTextColumn Header="Identificador" Binding="{Binding AccountIdentifier}" Width="200"/>
+                                        <DataGridTextColumn Header="Tipo" Binding="{Binding AccountType}" Width="120"/>
+                                        <DataGridTextColumn Header="Uso" Binding="{Binding UsageMode}" Width="120"/>
+                                        <DataGridTextColumn Header="Activo" Binding="{Binding Asset.DisplayLabel}" Width="180"/>
+                                        <DataGridTextColumn Header="Licencia" Binding="{Binding SoftwareLicense.ProductName}" Width="180"/>
+                                        <DataGridTextColumn Header="Destino" Binding="{Binding DisplayTarget}" Width="180"/>
+                                        <DataGridCheckBoxColumn Header="Habilitada" Binding="{Binding IsEnabled}" Width="90"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Documentos">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <DataGrid Grid.Row="0"
+                                          ItemsSource="{Binding CollaboratorDocuments}"
+                                          SelectedItem="{Binding SelectedDocument}"
+                                          AutoGenerateColumns="False"
+                                          IsReadOnly="True"
+                                          Style="{StaticResource DarkDataGridStyle}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Archivo" Binding="{Binding Title}" Width="220"/>
+                                        <DataGridTextColumn Header="Origen" Binding="{Binding SourceLabel}" Width="160"/>
+                                        <DataGridTextColumn Header="Activo" Binding="{Binding AssetLabel}" Width="220"/>
+                                        <DataGridTextColumn Header="Fecha" Binding="{Binding ReferenceDate, StringFormat=dd/MM/yyyy}" Width="120"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                                    <Button Content="Abrir documento"
+                                            Command="{Binding OpenDocumentCommand}"
+                                            CommandParameter="{Binding SelectedDocument}"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="12,6"
+                                            IsEnabled="{Binding HasDocuments}"/>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Offboarding">
+                            <DataGrid ItemsSource="{Binding OffboardingHistory}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      Style="{StaticResource DarkDataGridStyle}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Salida" Binding="{Binding PlannedExitDate, StringFormat=dd/MM/yyyy}" Width="120"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding StatusLabel}" Width="110"/>
+                                    <DataGridTextColumn Header="% avance" Binding="{Binding CompletionPercent, StringFormat={}{0}%}" Width="90"/>
+                                    <DataGridTextColumn Header="Activos" Binding="{Binding AssignedAssetsSummary}" Width="*"/>
+                                    <DataGridTextColumn Header="Licencias" Binding="{Binding ReleasedLicensesSummary}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="20,8">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       FontSize="12"
+                       VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</UserControl>

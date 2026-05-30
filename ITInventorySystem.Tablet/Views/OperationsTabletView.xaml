@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ITInventorySystem.ViewModels"
+             xmlns:models="clr-namespace:ITInventorySystem.Models"
+             xmlns:helpers="clr-namespace:ITInventorySystem.Helpers"
+             xmlns:converters="clr-namespace:ITInventorySystem.Tablet.Converters"
+             x:Name="Root"
+             x:Class="ITInventorySystem.Tablet.Views.OperationsTabletView"
+             x:DataType="vm:OperationsViewModel">
+    <ContentView.Resources>
+        <converters:EnumDisplayConverter x:Key="EnumDisplayConverter" />
+    </ContentView.Resources>
+
+    <VerticalStackLayout Spacing="16">
+        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="0" Grid.Column="0">
+                <VerticalStackLayout>
+                    <Label Text="Categorias activas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding ConfiguredCategoriesCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="0" Grid.Column="1">
+                <VerticalStackLayout>
+                    <Label Text="Licencias" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding TotalLicenses}" FontSize="28" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="0" Grid.Column="2">
+                <VerticalStackLayout>
+                    <Label Text="Vencen pronto" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding ExpiringLicensesCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="1" Grid.Column="0">
+                <VerticalStackLayout>
+                    <Label Text="Asignaciones abiertas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding OpenAssignments}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Success}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="1" Grid.Column="1">
+                <VerticalStackLayout>
+                    <Label Text="Licencias asignadas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding TotalLicenseAssignments}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="1" Grid.Column="2">
+                <VerticalStackLayout>
+                    <Label Text="Mantenciones abiertas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding MaintenanceOpenCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="2" Grid.Column="0">
+                <VerticalStackLayout>
+                    <Label Text="Prestamos activos" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding ActiveLoansCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="2" Grid.Column="1">
+                <VerticalStackLayout>
+                    <Label Text="Renovaciones proximas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding RenewalsDueSoonCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="2" Grid.Column="2">
+                <VerticalStackLayout>
+                    <Label Text="Salidas laborales abiertas" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding OffboardingOpenCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentSoft}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="3" Grid.Column="0">
+                <VerticalStackLayout>
+                    <Label Text="Revisar reemplazo" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding ReplacementReviewCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="16" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Vista operativa por bloques" FontAttributes="Bold" />
+                    <Label Text="1. Numeracion  2. Licencias  3. Mantenciones y prestamos  4. Renovaciones  5. TCO y salida de colaborador"
+                           TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Submenu operacional" FontSize="18" FontAttributes="Bold" />
+                <Label Text="{Binding ActiveSectionSummary}" TextColor="{StaticResource TextMuted}" />
+                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                    <Button Text="Resumen" Command="{Binding ChangeSectionCommand}" CommandParameter="resumen" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Grid.Column="1" Text="Codigos" Command="{Binding ChangeSectionCommand}" CommandParameter="codigos" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Grid.Column="2" Text="Licencias" Command="{Binding ChangeSectionCommand}" CommandParameter="licencias" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Grid.Column="3" Text="Operacion" Command="{Binding ChangeSectionCommand}" CommandParameter="operacion" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Grid.Column="4" Text="Renovaciones" Command="{Binding ChangeSectionCommand}" CommandParameter="renovaciones" BackgroundColor="{StaticResource TopbarBackground}" />
+                    <Button Grid.Column="5" Text="Gobierno" Command="{Binding ChangeSectionCommand}" CommandParameter="gobierno" BackgroundColor="{StaticResource TopbarBackground}" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding ShowOverviewSection}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Trabaja por bloque" FontSize="18" FontAttributes="Bold" />
+                <Label Text="Abre solo el bloque que necesitas para no mezclar licencias, mantenciones, renovaciones y cierre en una sola pantalla."
+                       TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" IsVisible="{Binding ShowCodingOrLicensingWorkspace}">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding ShowCodingSection}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Regla de numeracion" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Define la sigla y el proximo correlativo automatico para cada familia base."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Label Text="Familia base" TextColor="{StaticResource TextSecondary}" />
+                    <Picker ItemsSource="{x:Static helpers:EnumHelper.AssetCategoriesNonNull}"
+                            SelectedItem="{Binding SelectedCategory}"
+                            ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Sigla del codigo" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding CategoryPrefix}" Placeholder="Ejemplo: LTP" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Proximo correlativo" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding NextSequence}" Placeholder="Ejemplo: 25" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label Text="{Binding CodeRulePreview, StringFormat='Ejemplo de codigo: {0}'}"
+                           TextColor="{StaticResource AccentSoft}" />
+                    <Button Text="Guardar regla" Command="{Binding SaveCategoryRuleCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding ShowLicensingSection}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Registrar licencia existente" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Aqui registras licencias, servicios o suscripciones que ya existen hoy en la operacion."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Label Text="Si vas a pedir nuevas, ampliar cantidad o migrar de plan, eso parte en Presupuestos y compras. Si ya existe, cargala aqui con proveedor, costo y renovacion."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Label Text="Producto" TextColor="{StaticResource TextSecondary}" />
+                    <Entry Text="{Binding LicenseProductName}" Placeholder="Ejemplo: Microsoft 365 Business Premium" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Proveedor" TextColor="{StaticResource TextSecondary}" />
+                            <Picker ItemsSource="{Binding Vendors}"
+                                    SelectedItem="{Binding SelectedVendor}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    Title="Selecciona un proveedor" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Centro de costo" TextColor="{StaticResource TextSecondary}" />
+                            <Picker ItemsSource="{Binding CostCenters}"
+                                    SelectedItem="{Binding SelectedLicenseCostCenter}"
+                                    ItemDisplayBinding="{Binding DisplayLabel}"
+                                    Title="Selecciona un centro de costo" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Licencias totales" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding SeatsPurchased}" Placeholder="0" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="En uso actualmente" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding SeatsAssigned}" Placeholder="0" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="{Binding LicenseUsagePreview, StringFormat='Resumen: {0}'}"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding LicenseAvailableSeatsPreview, StringFormat='Disponibles: {0}'}"
+                           TextColor="{StaticResource AccentSoft}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Ciclo de cobro" TextColor="{StaticResource TextSecondary}" />
+                            <Picker ItemsSource="{x:Static helpers:EnumHelper.BillingCycles}"
+                                    SelectedItem="{Binding BillingCycle}"
+                                    ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Costo por ciclo" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding CostPerCycle}" Placeholder="Monto CLP" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Fecha de renovacion" TextColor="{StaticResource TextSecondary}" />
+                    <DatePicker Date="{Binding RenewalDateValue}" />
+
+                    <Label Text="Notas" TextColor="{StaticResource TextSecondary}" />
+                    <Editor Text="{Binding LicenseNotes}" Placeholder="Observaciones, contrato, consumo o renovacion." />
+
+                    <Label Text="Si falta un proveedor o centro de costo, crealo en Presupuestos y compras."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Button Text="{Binding SaveLicenseLabel}" Command="{Binding AddSoftwareLicenseCommand}" />
+                    <Button Text="Cancelar edicion licencia"
+                            Command="{Binding CancelLicenseEditCommand}"
+                            IsVisible="{Binding IsEditingLicense}"
+                            BackgroundColor="{StaticResource CardMutedBackground}" />
+
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource BorderSubtle}" Margin="0,8,0,2" />
+                    <Label Text="Asignar licencia" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Deja trazado a quien o en que equipo quedo cada asiento." TextColor="{StaticResource TextMuted}" />
+                    <Picker ItemsSource="{Binding SoftwareLicenses}"
+                            SelectedItem="{Binding SelectedAssignmentLicense}"
+                            Title="Selecciona la licencia" />
+                    <Picker ItemsSource="{Binding Employees}"
+                            SelectedItem="{Binding SelectedAssignmentEmployee}"
+                            ItemDisplayBinding="{Binding FullName}"
+                            Title="Selecciona la persona" />
+                    <Label Text="Si la persona ya usa un equipo o tiene una cuenta ligada a un PC compartido, se propondrá automáticamente."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Picker ItemsSource="{Binding Assets}"
+                            SelectedItem="{Binding SelectedAssignmentAsset}"
+                            ItemDisplayBinding="{Binding DisplayLabel}"
+                            Title="Selecciona el equipo" />
+                    <Label Text="Puedes cambiar el equipo sugerido antes de guardar."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Entry Text="{Binding ManualAssignmentTarget}" Placeholder="Referencia manual si no aplica persona/equipo" />
+                        <Entry Grid.Column="1" Text="{Binding AssignmentQuantity}" WidthRequest="90" Keyboard="Numeric" Placeholder="Cant." />
+                    </Grid>
+                    <Label Text="{Binding LicenseAssignmentTargetPreview, StringFormat='Destino: {0}'}" TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding SelectedLicenseAvailableSeats, StringFormat='Disponibles: {0}'}" TextColor="{StaticResource AccentSoft}" />
+                    <Editor Text="{Binding AssignmentNotes}" Placeholder="Notas de asignacion, contrato o evidencia." />
+                    <Button Text="{Binding AssignmentActionLabel}" Command="{Binding AssignSoftwareLicenseCommand}" />
+                    <Button Text="Cancelar reasignacion" Command="{Binding CancelReassignmentCommand}" IsEnabled="{Binding IsReassigning}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" IsVisible="{Binding ShowLicensingSection}">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Licencias registradas" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Inventario vivo de licencias con proveedor, centro de costo, vencimiento y costo mensual/anual."
+                           TextColor="{StaticResource TextMuted}" />
+                    <CollectionView ItemsSource="{Binding SoftwareLicenses}"
+                                    SelectedItem="{Binding SelectedSoftwareLicense}"
+                                    SelectionMode="Single"
+                                    HeightRequest="300">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SoftwareLicense">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <Grid ColumnDefinitions="1.4*,*,Auto,Auto" ColumnSpacing="10">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding ProductName}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Vendor}" TextColor="{StaticResource TextSecondary}" />
+                                            <Label Text="{Binding UsageSummary}" TextColor="{StaticResource TextMuted}" />
+                                            <Label Text="{Binding FinancialSummary}" TextColor="{StaticResource TextMuted}" />
+                                            <Label Text="{Binding RenewalDate, StringFormat='Renueva: {0:dd/MM/yyyy}'}" TextColor="{StaticResource TextMuted}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding CostCenter}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Grid.Column="2" Text="{Binding AnnualCost, StringFormat='CLP {0:N0}'}" TextColor="{StaticResource AccentSoft}" />
+                                        <Button Grid.Column="3"
+                                                Text="Editar"
+                                                Command="{Binding Source={x:Reference Root}, Path=BindingContext.EditSoftwareLicenseCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="{StaticResource TopbarBackground}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding ShowLicensingSection}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Asignaciones y trazabilidad" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Aqui ves a que persona o activo quedo cada licencia y puedes liberar o reasignar asientos."
+                           TextColor="{StaticResource TextMuted}" />
+                    <CollectionView ItemsSource="{Binding SoftwareLicenseAssignments}"
+                                    SelectedItem="{Binding SelectedLicenseAssignment}"
+                                    SelectionMode="Single"
+                                    HeightRequest="140">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:SoftwareLicenseAssignment">
+                                <Border Margin="0,0,0,8" Padding="10" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding SoftwareLicense.ProductName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding TargetSummary}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding StatusLabel}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="Preparar reasignacion" Command="{Binding PrepareReassignmentCommand}" CommandParameter="{Binding SelectedLicenseAssignment}" />
+                        <Button Grid.Column="1" Text="Liberar asiento" Command="{Binding ReleaseLicenseAssignmentCommand}" CommandParameter="{Binding SelectedLicenseAssignment}" />
+                    </Grid>
+                    <CollectionView ItemsSource="{Binding RecentAuditEntries}" HeightRequest="180">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:AuditLogEntry">
+                                <Border Margin="0,0,0,8" Padding="10" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Summary}" FontAttributes="Bold" />
+                                        <Label Text="{Binding DisplayTime}" TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" IsVisible="{Binding ShowOperationsSection}">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Mantenciones" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Registra ingreso, diagnostico, proveedor, costo y salida del activo."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Picker ItemsSource="{Binding Assets}"
+                            SelectedItem="{Binding SelectedMaintenanceAsset}"
+                            ItemDisplayBinding="{Binding DisplayLabel}"
+                            Title="Selecciona el activo" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Tipo" TextColor="{StaticResource TextSecondary}" />
+                            <Picker ItemsSource="{x:Static helpers:EnumHelper.MaintenanceTypes}"
+                                    SelectedItem="{Binding MaintenanceType}"
+                                    ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Estado" TextColor="{StaticResource TextSecondary}" />
+                            <Picker ItemsSource="{x:Static helpers:EnumHelper.MaintenanceStatuses}"
+                                    SelectedItem="{Binding MaintenanceStatus}"
+                                    ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label Text="Descripcion" TextColor="{StaticResource TextSecondary}" />
+                    <Editor Text="{Binding MaintenanceDescription}" Placeholder="Que se reviso o que falla presenta el equipo." />
+                    <Label Text="Diagnostico" TextColor="{StaticResource TextSecondary}" />
+                    <Editor Text="{Binding MaintenanceDiagnosis}" Placeholder="Diagnostico tecnico, repuesto o accion tomada." />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Responsable TI / tecnico" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding MaintenancePerformedBy}" Placeholder="Ejemplo: Area TI Faena Norte" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Proveedor / taller" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding MaintenanceVendorName}" Placeholder="Ejemplo: Servicio tecnico HP" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Ticket / OT" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding MaintenanceTicketNumber}" Placeholder="Numero de ticket o orden" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Costo CLP" TextColor="{StaticResource TextSecondary}" />
+                            <Entry Text="{Binding MaintenanceCost}" Placeholder="0" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Fecha ingreso" TextColor="{StaticResource TextSecondary}" />
+                            <DatePicker Date="{Binding MaintenanceReceivedAtValue}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Fecha trabajo" TextColor="{StaticResource TextSecondary}" />
+                            <DatePicker Date="{Binding MaintenancePerformedAtValue}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Fecha salida" TextColor="{StaticResource TextSecondary}" />
+                            <DatePicker Date="{Binding MaintenanceReturnedAtValue}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Proxima mantencion" TextColor="{StaticResource TextSecondary}" />
+                            <DatePicker Date="{Binding MaintenanceNextDateValue}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Editor Text="{Binding MaintenanceNotes}" Placeholder="Notas adicionales, repuestos, garantia o seguimiento." />
+                    <Button Text="Guardar mantencion" Command="{Binding AddMaintenanceRecordCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Prestamos y baja" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Controla prestamos temporales, devoluciones y bajas definitivas."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Picker ItemsSource="{Binding Assets}"
+                            SelectedItem="{Binding SelectedLoanAsset}"
+                            ItemDisplayBinding="{Binding DisplayLabel}"
+                            Title="Activo a prestar" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Responsable" TextColor="{StaticResource TextSecondary}" />
+                            <Picker ItemsSource="{Binding Employees}"
+                                    SelectedItem="{Binding SelectedLoanEmployee}"
+                                    ItemDisplayBinding="{Binding FullName}"
+                                    Title="Selecciona persona" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Devuelve antes de" TextColor="{StaticResource TextSecondary}" />
+                            <DatePicker Date="{Binding LoanDueDateValue}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Entry Text="{Binding LoanResponsibleName}" Placeholder="Nombre manual si no existe en catalogo" />
+                    <Editor Text="{Binding LoanNotes}" Placeholder="Notas del prestamo, lugar o condiciones." />
+                    <Button Text="Registrar prestamo" Command="{Binding RegisterTemporaryLoanCommand}" />
+
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource BorderSubtle}" Margin="0,6,0,2" />
+                    <Label Text="Prestamos recientes" FontSize="16" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding RecentAssignments}"
+                                    SelectedItem="{Binding SelectedLoanAssignment}"
+                                    SelectionMode="Single"
+                                    HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:AssetAssignment">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Asset.DisplayLabel}" FontAttributes="Bold" />
+                                        <Label Text="{Binding AssignedToName}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding ExpectedReturnAt, StringFormat='Devuelve: {0:yyyy-MM-dd}'}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Button Text="Registrar devolucion" Command="{Binding ReturnLoanCommand}" CommandParameter="{Binding SelectedLoanAssignment}" BackgroundColor="{StaticResource CardMutedBackground}" />
+
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource BorderSubtle}" Margin="0,6,0,2" />
+                    <Label Text="Baja o descarte" FontSize="16" FontAttributes="Bold" />
+                    <Picker ItemsSource="{Binding Assets}"
+                            SelectedItem="{Binding SelectedRetireAsset}"
+                            ItemDisplayBinding="{Binding DisplayLabel}"
+                            Title="Activo a dar de baja" />
+                    <Editor Text="{Binding RetireReason}" Placeholder="Motivo de baja, descarte, perdida o reemplazo." />
+                    <Button Text="Dar de baja" Command="{Binding RetireAssetCommand}" BackgroundColor="{StaticResource Danger}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding ShowOperationsSection}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Mantenciones recientes" FontSize="18" FontAttributes="Bold" />
+                <CollectionView ItemsSource="{Binding RecentMaintenanceRecords}" HeightRequest="240">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MaintenanceRecord">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <Grid ColumnDefinitions="1.3*,Auto">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Asset.DisplayLabel}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Description}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding PerformedAt, StringFormat='Fecha: {0:yyyy-MM-dd}'}" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="2">
+                                        <Label Text="{Binding MaintenanceType, Converter={StaticResource EnumDisplayConverter}}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding Status, Converter={StaticResource EnumDisplayConverter}}" TextColor="{StaticResource AccentSoft}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="{StaticResource CardBackground}" Padding="18" IsVisible="{Binding ShowRenewalsSection}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Garantias y renovaciones" FontSize="18" FontAttributes="Bold" />
+                <Label Text="Controla SLA, dominios, certificados y coberturas que requieren seguimiento."
+                       TextColor="{StaticResource TextMuted}" />
+                <Picker ItemsSource="{x:Static helpers:EnumHelper.RenewalKinds}"
+                        SelectedItem="{Binding RenewalKind}"
+                        ItemDisplayBinding="{Binding Converter={StaticResource EnumDisplayConverter}}" />
+                <Entry Text="{Binding RenewalName}" Placeholder="Nombre del contrato, dominio o garantia" />
+                <Picker ItemsSource="{Binding Assets}"
+                        SelectedItem="{Binding SelectedRenewalAsset}"
+                        ItemDisplayBinding="{Binding DisplayLabel}"
+                        Title="Activo relacionado (opcional)" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Entry Text="{Binding RenewalVendorName}" Placeholder="Proveedor" />
+                    <Entry Grid.Column="1" Text="{Binding RenewalReferenceCode}" Placeholder="Referencia / numero de contrato" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Inicio" TextColor="{StaticResource TextSecondary}" />
+                        <DatePicker Date="{Binding RenewalStartDateValue}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Vence" TextColor="{StaticResource TextSecondary}" />
+                        <DatePicker Date="{Binding RenewalEndDateValue}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Entry Text="{Binding RenewalAlertDays}" Placeholder="Dias de alerta" Keyboard="Numeric" />
+                    <Entry Grid.Column="1" Text="{Binding RenewalAnnualCost}" Placeholder="Costo anual CLP" Keyboard="Numeric" />
+                </Grid>
+                <Editor Text="{Binding RenewalNotes}" Placeholder="Notas de cobertura, soporte o renovacion." />
+                <Button Text="Guardar renovacion" Command="{Binding AddContractRenewalCommand}" />
+
+                <CollectionView ItemsSource="{Binding ContractRenewals}" HeightRequest="240">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ContractRenewal">
+                            <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Kind, Converter={StaticResource EnumDisplayConverter}}" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding EndDate, StringFormat='Vence: {0:yyyy-MM-dd}'}" TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" IsVisible="{Binding ShowGovernanceSection}">
+            <Border BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="TCO y depreciacion" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Compra, mantencion, costo anual y recomendacion de reemplazo por activo."
+                           TextColor="{StaticResource TextMuted}" />
+                    <CollectionView ItemsSource="{Binding AssetFinancialInsights}" HeightRequest="280">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:AssetFinancialInsight">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding InternalCode}" FontAttributes="Bold" />
+                                        <Label Text="{Binding AssetName}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding FinancialSummary}" TextColor="{StaticResource TextMuted}" />
+                                        <Label Text="{Binding Recommendation}" TextColor="{StaticResource AccentSoft}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="{StaticResource CardBackground}" Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Desvinculacion / salida laboral" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Checklist para recuperar equipos, cerrar cuentas y liberar licencias cuando una persona deja la empresa."
+                           TextColor="{StaticResource TextMuted}" />
+                    <Picker ItemsSource="{Binding Employees}"
+                            SelectedItem="{Binding SelectedOffboardingEmployee}"
+                            ItemDisplayBinding="{Binding FullName}"
+                            Title="Selecciona colaborador" />
+                    <Label Text="Fecha salida" TextColor="{StaticResource TextSecondary}" />
+                    <DatePicker Date="{Binding OffboardingExitDateValue}" />
+                    <HorizontalStackLayout Spacing="8"><CheckBox IsChecked="{Binding OffboardingReturnedLaptop}" /><Label Text="Laptop devuelta" VerticalOptions="Center" /></HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8"><CheckBox IsChecked="{Binding OffboardingReturnedPhone}" /><Label Text="Telefono devuelto" VerticalOptions="Center" /></HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8"><CheckBox IsChecked="{Binding OffboardingRecoveredOtherAssets}" /><Label Text="Otros activos recuperados" VerticalOptions="Center" /></HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8"><CheckBox IsChecked="{Binding OffboardingClosedAccounts}" /><Label Text="Cuentas cerradas" VerticalOptions="Center" /></HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8"><CheckBox IsChecked="{Binding OffboardingReleasedLicenses}" /><Label Text="Licencias liberadas" VerticalOptions="Center" /></HorizontalStackLayout>
+                    <Editor Text="{Binding OffboardingNotes}" Placeholder="Notas de salida, faltantes o seguimiento." />
+                    <Button Text="Registrar salida laboral" Command="{Binding RegisterEmployeeOffboardingCommand}" />
+
+                    <CollectionView ItemsSource="{Binding EmployeeOffboardings}" HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:EmployeeOffboarding">
+                                <Border Margin="0,0,0,8" Padding="12" BackgroundColor="{StaticResource CardMutedBackground}">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Employee.FullName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding AssignedAssetsSummary}" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding ReleasedLicensesSummary}" TextColor="{StaticResource TextMuted}" />
+                                        <Label Text="{Binding StatusLabel, StringFormat='Estado: {0}'}" TextColor="{StaticResource AccentSoft}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

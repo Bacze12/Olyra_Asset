@@ -1,0 +1,540 @@
+<UserControl x:Class="ITInventorySystem.Views.BudgetsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:ITInventorySystem.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="860"
+             d:DesignWidth="1280">
+
+    <UserControl.Resources>
+        <helpers:EnumToStringConverter x:Key="EnumConverter"/>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}" Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{StaticResource CardBackgroundBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="18">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Presupuestos y compras"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Solicitudes internas, cotizaciones, implementaciones y control financiero TI."
+                               Margin="0,6,0,14"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+                    <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="150">
+                        <StackPanel>
+                            <TextBlock Text="Solicitudes abiertas" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding PendingBudgetCount}" Foreground="{StaticResource AccentBrush}" FontSize="24" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,10" MinWidth="170">
+                        <StackPanel>
+                            <TextBlock Text="Monto solicitado" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding TotalRequestedAmount, StringFormat=CLP {0:N0}}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+
+                    <DataGrid Grid.Row="2"
+                          ItemsSource="{Binding BudgetRequests}"
+                          SelectedItem="{Binding SelectedBudget}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          Style="{StaticResource DarkDataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Titulo" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Estado" Binding="{Binding Status, Converter={StaticResource EnumConverter}}" Width="110"/>
+                        <DataGridTextColumn Header="Centro costo" Binding="{Binding CostCenterAccount.Code}" Width="105"/>
+                        <DataGridTextColumn Header="Total" Binding="{Binding EstimatedTotal, StringFormat=N0}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                    <StackPanel Grid.Row="3" Margin="0,12,0,0">
+                        <WrapPanel>
+                            <Button Content="Previsualizar"
+                                    Command="{Binding PreviewSelectedBudgetCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="10,6"
+                                    Margin="0,0,8,8"/>
+                            <Button Content="Exportar HTML"
+                                    Command="{Binding ExportSelectedBudgetCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="10,6"
+                                    Margin="0,0,8,8"/>
+                            <Button Content="Exportar PDF"
+                                    Command="{Binding ExportSelectedBudgetPdfCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="10,6"
+                                    Margin="0,0,8,8"/>
+                            <Button Content="Imprimir"
+                                    Command="{Binding PrintSelectedBudgetCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="10,6"
+                                    Margin="0,0,8,8"/>
+                            <Button Content="{Binding EditBudgetActionLabel}"
+                                    Command="{Binding EditSelectedBudgetCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="10,6"
+                                    Margin="0,0,8,8"/>
+                            <Button Content="{Binding DeleteBudgetActionLabel}"
+                                    Command="{Binding DeleteSelectedBudgetCommand}"
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Padding="10,6"
+                                    Margin="0,0,0,8"/>
+                        </WrapPanel>
+
+                    <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Solicitud seleccionada" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding SelectedBudget.Title, TargetNullValue='Selecciona un presupuesto'}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"
+                                       Margin="0,4,0,4"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.RequestedBy, StringFormat=Solicitado por: {0}, TargetNullValue=''}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.RequestedAt, StringFormat=Fecha solicitud: {0:dd/MM/yyyy}, TargetNullValue=''}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.NeededBy, StringFormat=Necesario para: {0:dd/MM/yyyy}, TargetNullValue=''}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.Vendor.Name, StringFormat=Proveedor principal: {0}, TargetNullValue='Proveedor principal: Sin definir'}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.SecondaryVendor.Name, StringFormat=Proveedor referencia: {0}, TargetNullValue='Proveedor referencia: No definido'}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.CostCenterAccount.DisplayLabel, StringFormat=Centro de costo: {0}, TargetNullValue='Centro de costo: Sin definir'}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SelectedBudget.Description, TargetNullValue='Sin detalle adicional'}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,6,0,0"/>
+                            <ItemsControl ItemsSource="{Binding SelectedBudget.Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,8,0,0">
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding Description}" Foreground="{StaticResource PrimaryTextBrush}" DockPanel.Dock="Left"/>
+                                                <TextBlock Text="{Binding LineTotal, StringFormat=CLP {0:N0}}" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right"/>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding SelectedBudgetSummary}"
+                                       Foreground="{StaticResource MutedTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,8,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <WrapPanel Margin="0,0,0,16">
+                    <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,12,12" MinWidth="210">
+                        <StackPanel>
+                            <TextBlock Text="Monto aprobado" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding TotalApprovedAmount, StringFormat=CLP {0:N0}}" Foreground="{StaticResource GreenSuccessBrush}" FontSize="24" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,12,12" MinWidth="210">
+                        <StackPanel>
+                            <TextBlock Text="{Binding BudgetGovernanceTitle}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding TotalAnnualBudget, StringFormat=CLP {0:N0}}" Foreground="{StaticResource AccentBrush}" FontSize="24" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12" MinWidth="210">
+                        <StackPanel>
+                            <TextBlock Text="Lectura financiera" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding AvailableBudgetBalance, StringFormat=CLP {0:N0}}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="24" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding BudgetGovernanceSummary}"
+                                       Foreground="{StaticResource MutedTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,6,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Escenario de optimizacion de licencias"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Usa este bloque para justificar recortes, migraciones o reemplazos. Ejemplo: dar de baja Microsoft 365 E3 y mover parte del equipo a Business Premium."
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Margin="0,0,0,12"
+                                   TextWrapping="Wrap"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="160"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Licencia actual a retirar" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding OptimizationCurrentLicenseName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Cantidad" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding OptimizationCurrentSeatsToRetire, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                <TextBlock Text="Costo mensual por asiento" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding OptimizationCurrentMonthlyCostPerSeat, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4" Margin="0,0,10,0">
+                                <TextBlock Text="Licencia objetivo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding OptimizationReplacementLicenseName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="5" Margin="0,0,10,0">
+                                <TextBlock Text="Cantidad" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding OptimizationReplacementSeatsToAdd, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="Costo mensual por asiento" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding OptimizationReplacementMonthlyCostPerSeat, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <WrapPanel>
+                            <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="220">
+                                <StackPanel>
+                                    <TextBlock Text="Costo anual actual" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                                    <TextBlock Text="{Binding OptimizationCurrentAnnualCost, StringFormat=CLP {0:N0}}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="18" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,10,10" MinWidth="220">
+                                <StackPanel>
+                                    <TextBlock Text="Costo anual objetivo" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                                    <TextBlock Text="{Binding OptimizationReplacementAnnualCost, StringFormat=CLP {0:N0}}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="18" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,10" MinWidth="260">
+                                <StackPanel>
+                                    <TextBlock Text="Impacto anual estimado" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11"/>
+                                    <TextBlock Text="{Binding OptimizationAnnualDelta, StringFormat=CLP {0:N0}}" Foreground="{StaticResource AccentBrush}" FontSize="18" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding OptimizationDecisionSummary}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="{Binding BudgetFormTitle}"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,0,0,12"/>
+
+                        <Border Grid.Row="0"
+                                Background="{StaticResource SecondaryBackgroundBrush}"
+                                CornerRadius="6"
+                                Padding="12"
+                                Margin="180,0,0,12"
+                                HorizontalAlignment="Right">
+                            <StackPanel MaxWidth="520">
+                                <TextBlock Text="Ejemplo practico"
+                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="Para cotizar internet en faena puedes crear una solicitud como `Implementacion internet faena - Starlink`, separar instalacion inicial, equipamiento y mensualidad, y elegir el centro segun corresponda."
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           FontSize="11"
+                                           TextWrapping="Wrap"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Grid.Row="1" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="180"/>
+                                <ColumnDefinition Width="180"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Titulo de la solicitud o cotizacion" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding BudgetTitle, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Solicitado por" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding RequestedBy, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Necesario para" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <DatePicker SelectedDate="{Binding NeededBy}" Style="{StaticResource DarkDatePickerStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="2" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="180"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Proveedor" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Vendors}" SelectedItem="{Binding SelectedVendor}" Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Proveedor referencia / alternativa" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Vendors}" SelectedItem="{Binding SelectedReferenceVendor}" Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                <TextBlock Text="Centro de costo" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding CostCenters}" SelectedItem="{Binding SelectedCostCenter}" Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DisplayLabel}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                                <TextBlock Text="Estado" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Source={x:Static helpers:EnumHelper.BudgetStatuses}}"
+                                          SelectedItem="{Binding BudgetStatus}"
+                                          Style="{StaticResource DarkComboBoxStyle}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Moneda" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding CurrencyCode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Justificacion" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding BudgetDescription, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="72" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Nota interna TI / compras" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                                <TextBox Text="{Binding BudgetNotes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" MinHeight="72" AcceptsReturn="True" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Grid.Row="3"
+                                Background="{StaticResource SecondaryBackgroundBrush}"
+                                CornerRadius="6"
+                                Padding="10"
+                                Margin="0,12,0,0"
+                                HorizontalAlignment="Left">
+                            <TextBlock Text="Centro de costo sugerido: `Inversion TI` para instalacion/equipamiento inicial. `Operacion TI` para mensualidad, soporte o servicio recurrente."
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+                        <TextBlock Grid.Row="3"
+                                   Text="La nota interna TI/compras queda guardada en el sistema, pero no se incluye en HTML, PDF ni impresion."
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="11"
+                                   Margin="0,58,0,0"
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+                </Border>
+
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Items del presupuesto" FontSize="18" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox Grid.Column="0"
+                                      ItemsSource="{Binding Source={x:Static helpers:EnumHelper.BudgetItemTypes}}"
+                                      SelectedItem="{Binding ItemType}"
+                                      Style="{StaticResource DarkComboBoxStyle}"
+                                      Margin="0,0,10,0">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumConverter}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <TextBox Grid.Column="1" Text="{Binding ItemDescription, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" Margin="0,0,10,0"/>
+                            <TextBox Grid.Column="2" Text="{Binding ItemQuantity, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" Margin="0,0,10,0"/>
+                            <TextBox Grid.Column="3" Text="{Binding ItemUnitPrice, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}" Margin="0,0,10,0"/>
+                            <Button Grid.Column="4" Content="Agregar item" Command="{Binding AddDraftItemCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="10,6" Margin="0,0,8,0"/>
+                            <Button Grid.Column="5" Content="Quitar" Command="{Binding RemoveDraftItemCommand}" Style="{StaticResource DangerButtonStyle}" Padding="10,6"/>
+                        </Grid>
+
+                        <DataGrid ItemsSource="{Binding DraftItems}"
+                                  SelectedItem="{Binding SelectedDraftItem}"
+                                  AutoGenerateColumns="False"
+                                  Height="220"
+                                  Style="{StaticResource DarkDataGridStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Tipo" Binding="{Binding ItemType, Converter={StaticResource EnumConverter}}" Width="120"/>
+                                <DataGridTextColumn Header="Descripcion" Binding="{Binding Description}" Width="*"/>
+                                <DataGridTextColumn Header="Cant." Binding="{Binding Quantity, StringFormat=N0}" Width="80"/>
+                                <DataGridTextColumn Header="Unitario" Binding="{Binding UnitPrice, StringFormat=N0}" Width="110"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding LineTotal, StringFormat=N0}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+                            <DockPanel>
+                                <TextBlock Text="Total estimado" Foreground="{StaticResource SecondaryTextBrush}" DockPanel.Dock="Left"/>
+                                <TextBlock Text="{Binding DraftTotal, StringFormat=CLP {0:N0}}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="Nuevo proveedor" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="Nombre proveedor" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding NewVendorName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                            <Button Content="Guardar proveedor" Command="{Binding SaveVendorCommand}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="Centro de costo" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="Sirve para imputar el gasto a una bolsa presupuestaria. Usa `Operacion TI` para servicios recurrentes y `Inversion TI` para compras o implementaciones."
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Codigo"
+                                               Foreground="{StaticResource SecondaryTextBrush}"
+                                               Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding NewCostCenterCode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Nombre"
+                                               Foreground="{StaticResource SecondaryTextBrush}"
+                                               Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding NewCostCenterName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="Presupuesto anual"
+                                               Foreground="{StaticResource SecondaryTextBrush}"
+                                               Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding NewCostCenterBudget, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource DarkTextBoxStyle}"/>
+                                </StackPanel>
+                            </Grid>
+                            <Button Content="Guardar centro de costo" Command="{Binding SaveCostCenterCommand}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancelar edicion"
+                            Command="{Binding CancelBudgetEditCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="14,8"
+                            Margin="0,0,10,0"/>
+                    <Button Content="{Binding SaveBudgetActionLabel}"
+                            Command="{Binding SaveBudgetRequestCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="14,8"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

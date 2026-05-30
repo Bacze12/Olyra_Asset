@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITInventorySystem.Tablet.MainPage"
+             Title="IT Inventory Tablet">
+
+    <Grid x:Name="RootGrid" BackgroundColor="{StaticResource AppBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SidebarColumn" Width="270" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border x:Name="SidebarPanel" Grid.Column="0" BackgroundColor="{StaticResource SidebarBackground}" Padding="0" StrokeThickness="0">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <Border Grid.Row="0" BackgroundColor="{StaticResource Primary}" Padding="24,20" StrokeThickness="0">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Inventario TI"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Tablet offline para terreno, control y seguimiento TI"
+                               FontSize="12"
+                               TextColor="{StaticResource White}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout Margin="16,16,16,12" Spacing="8">
+                        <Label Text="NAVEGACION" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <Button Text="01  Vista corporativa" Command="{Binding NavigateToCorporateDashboardCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="02  Panel empresa" Command="{Binding NavigateToDashboardCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="03  Activos" Command="{Binding NavigateToAssetsCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="04  Colaboradores" Command="{Binding NavigateToCollaboratorsCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="05  Centro operacional" Command="{Binding NavigateToOperationsCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="06  Presupuestos y compras" Command="{Binding NavigateToBudgetsCommand}" BackgroundColor="{StaticResource CardBackground}" />
+                        <BoxView HeightRequest="1" Margin="0,8,0,6" />
+                        <Label Text="ACCIONES RAPIDAS" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <Button Text="Exportar sync USB para PC" Clicked="OnSyncUsbClicked" BackgroundColor="{StaticResource TopbarBackground}" />
+                        <Button Text="Exportar backup local" Clicked="OnExportBackupClicked" BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="Cargar archivo backup (.db)" Clicked="OnRestoreBackupClicked" BackgroundColor="{StaticResource CardBackground}" />
+                        <Label Text="Genera un paquete JSON para moverlo al PC por cable o compartirlo."
+                               FontSize="12"
+                               TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <Border Grid.Row="2"
+                        Margin="12,0,12,16"
+                        Padding="14"
+                        BackgroundColor="{StaticResource CardBackground}"
+                        Stroke="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="EMPRESA ACTIVA" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding CurrentCompany.Name}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="{Binding CurrentCompany.Code}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                        <Button Text="Cambiar empresa"
+                                Command="{Binding ShowCompanySelectorCommand}"
+                                BackgroundColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border x:Name="SidebarOverlay"
+                Grid.Column="1"
+                BackgroundColor="#66000000"
+                IsVisible="False"
+                InputTransparent="False">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnSidebarOverlayTapped" />
+            </Border.GestureRecognizers>
+        </Border>
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,*" Padding="20,18,20,20" BackgroundColor="{StaticResource AppBackground}">
+            <Border Grid.Row="0"
+                    Margin="0,0,0,16"
+                    Padding="16,12"
+                    BackgroundColor="{StaticResource TopbarBackground}"
+                    Stroke="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                    <Button x:Name="SidebarToggleButton"
+                            Grid.Column="0"
+                            Margin="0,0,12,0"
+                            Text="Menu"
+                            Clicked="OnToggleSidebarClicked"
+                            BackgroundColor="{StaticResource CardBackground}" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label x:Name="HeaderTitleLabel" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label x:Name="HeaderStatusLabel" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                    <ActivityIndicator Grid.Column="2"
+                                       IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="{StaticResource AccentSoft}"
+                                       VerticalOptions="Center" />
+                    <HorizontalStackLayout Grid.Column="3" Spacing="10">
+                        <Button Text="Cargar backup"
+                                Clicked="OnRestoreBackupClicked"
+                                BackgroundColor="{StaticResource CardBackground}" />
+                        <Button Text="Exportar sync USB"
+                                Clicked="OnSyncUsbClicked"
+                                BackgroundColor="{StaticResource CardBackground}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <ContentView x:Name="ViewHost" />
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>
